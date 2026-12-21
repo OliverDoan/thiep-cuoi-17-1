@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiệp cưới</title>
+  <meta name="description" content="Trân trọng kính mời bạn đến dự lễ cưới của chúng mình" />
+  <meta property="og:title" content="Thiệp cưới" />
+  <meta property="og:image" content="assets/images/photos/ABC05063.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="backdrop" id="backdrop"></div>
+
+  <main class="card" id="app">
+    <!-- HERO -->
+    <section class="hero">
+      <img class="hero-img" id="heroImg" alt="Ảnh cưới" />
+      <div class="hero-overlay">
+        <div class="hero-date" id="heroDate"></div>
+        <p class="eyebrow light">SAVE THE DATE</p>
+        <h1 class="script" id="heroNames"></h1>
+      </div>
+    </section>
+
+    <!-- INVITATION -->
+    <section class="sec center reveal">
+      <p class="eyebrow">WEDDING INVITATION</p>
+      <h2 class="title">TRÂN TRỌNG KÍNH MỜI</h2>
+      <p class="guest" id="guestName">Quý khách</p>
+      <div class="divider"></div>
+      <h3 class="event-title" id="invTitle"></h3>
+      <div class="big-date" id="invDate"></div>
+      <p>Vào lúc <strong id="invTime"></strong></p>
+      <p class="muted" style="font-style:italic" id="invLunar"></p>
+      <p class="venue" id="invPlace"></p>
+      <p class="muted" id="invAddress"></p>
+      <a class="btn-outline" id="invMap" target="_blank" rel="noopener">Chỉ đường</a>
+    </section>
+
+    <!-- FAMILIES -->
+    <section class="sec center reveal">
+      <h2 class="title">HAI BÊN GIA ĐÌNH</h2>
+      <div class="divider"></div>
+      <div class="families" id="families"></div>
+    </section>
+
+    <!-- EVENTS -->
+    <section class="sec center reveal">
+      <h2 class="title">SỰ KIỆN QUAN TRỌNG</h2>
+      <div class="divider"></div>
+      <div class="events" id="events"></div>
+    </section>
+
+    <!-- TIMELINE + DRESSCODE -->
+    <section class="sec cream reveal">
+      <h2 class="title center">WEDDING TIMELINE</h2>
+      <div class="divider"></div>
+      <ol class="timeline" id="timeline"></ol>
+      <h2 class="title center" style="margin-top:56px">DRESSCODE</h2>
+      <div class="divider"></div>
+      <p class="center" id="dressText"></p>
+      <div class="swatches" id="swatches"></div>
+    </section>
+
+    <!-- COUNTDOWN -->
+    <section class="sec cream center reveal">
+      <h2 class="title">ĐẾM NGƯỢC</h2>
+      <p class="muted">Cùng đếm ngược đến ngày trọng đại</p>
+      <div class="countdown">
+        <div><span id="cdD">0</span><small>NGÀY</small></div>
+        <div><span id="cdH">0</span><small>GIỜ</small></div>
+        <div><span id="cdM">0</span><small>PHÚT</small></div>
+        <div><span id="cdS">0</span><small>GIÂY</small></div>
+      </div>
+    </section>
+
+    <!-- STORY -->
+    <section class="sec center reveal">
+      <h2 class="title">CÂU CHUYỆN TÌNH YÊU</h2>
+      <div class="divider"></div>
+      <div class="story" id="story"></div>
+    </section>
+
+    <!-- RSVP -->
+    <section class="sec peach reveal">
+      <h2 class="title center">XÁC NHẬN THAM DỰ</h2>
+      <div class="divider"></div>
+      <p class="center">Bạn là người mà tụi mình rất trân trọng. Xác nhận tham gia để tụi mình đón tiếp bạn chu đáo nhất nhé!</p>
+      <form class="form panel" id="rsvpForm">
+        <label>Họ và tên<input name="name" required placeholder="Nhập tên của bạn" /></label>
+        <label>Bạn sẽ tham dự chứ?
+          <select name="attend">
+            <option>Tôi sẽ tham dự</option>
+            <option>Rất tiếc, tôi không thể đến</option>
+          </select>
+        </label>
+        <label>Số người tham dự
+          <select name="guests">
+            <option>1 người</option><option>2 người</option><option>3 người</option><option>4 người</option>
+          </select>
+        </label>
+        <button class="btn" type="submit">Gửi xác nhận</button>
+        <p class="form-msg" id="rsvpMsg"></p>
+      </form>
+    </section>
+
+    <!-- GUESTBOOK -->
+    <section class="sec reveal">
+      <h2 class="title center">SỔ LƯU BÚT</h2>
+      <div class="divider"></div>
+      <p class="center">Gửi vài lời thương cho tụi mình nha</p>
+      <form class="form" id="wishForm">
+        <label>Tên của bạn<input name="name" required placeholder="Tên của bạn" /></label>
+        <label>Lời chúc<textarea name="text" rows="4" required placeholder="Lời chúc"></textarea></label>
+        <button class="btn" type="submit">Gửi lời chúc</button>
+      </form>
+      <div class="wishes" id="wishes"></div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="sec center reveal" style="padding-left:12px;padding-right:12px">
+      <h2 class="title">KHOẢNH KHẮC NGỌT NGÀO</h2>
+      <div class="divider"></div>
+      <p class="muted">Flex nhẹ những chiếc ảnh cưới của tụi mình nè</p>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <!-- GIFTS -->
+    <section class="sec center reveal">
+      <h2 class="title">HỘP MỪNG CƯỚI</h2>
+      <div class="divider"></div>
+      <div class="gifts" id="gifts"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <h2 class="script" id="footNames"></h2>
+      <p>Sự hiện diện của quý khách làm ngày vui của chúng tôi trở nên ý nghĩa hơn.</p>
+      <p>Xin trân trọng cảm ơn!</p>
+    </footer>
+  </main>
+
+  <!-- Music -->
+  <audio id="bgm" loop preload="none"></audio>
+  <button class="music-btn" id="musicBtn" aria-label="Bật/tắt nhạc">♪</button>
+  <div class="hint" id="hint">Chạm để bật nhạc</div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox"><img alt="" /></div>
+  <div class="toast" id="toast"></div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
