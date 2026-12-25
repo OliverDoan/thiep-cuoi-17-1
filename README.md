@@ -7,11 +7,11 @@ Web tĩnh (HTML/CSS/JS), không cần build, chạy thẳng trên Vercel.
 thiep-cuoi/
 ├── index.html              # Khung trang
 ├── style.css               # Giao diện
-├── script.js               # Logic (đếm ngược, form, nhạc, lightbox)
+├── script.js               # Logic (mở phong bì, đếm ngược, lịch, form, nhạc, hiệu ứng)
 ├── config.js               # ⭐ TOÀN BỘ NỘI DUNG – chỉ cần sửa file này
 ├── assets/images/          # Thay ảnh của bạn (jpg/webp) rồi sửa đường dẫn trong config.js
 ├── assets/music/song.mp3   # Nhạc nền (tự thêm)
-├── google-apps-script.js   # (tuỳ chọn) lưu RSVP/lời chúc vào Google Sheets
+├── google-apps-script.js   # (tuỳ chọn) lưu xác nhận tham dự vào Google Sheets
 └── vercel.json
 ```
 
@@ -44,12 +44,12 @@ Rồi vào vercel.com → Add New Project → Import repo → Deploy. Mỗi lầ
 ## Mời đích danh từng khách
 Thêm `?to=` vào link: `https://ten-thiep.vercel.app/?to=Anh%20Tuấn%20và%20Gia%20đình`
 
-## Lưu RSVP + lời chúc vào Google Sheets (tuỳ chọn)
+## Lưu xác nhận tham dự vào Google Sheets (tuỳ chọn)
 1. Tạo Google Sheet → Tiện ích mở rộng → Apps Script → dán `google-apps-script.js`
 2. Triển khai → Tùy chọn triển khai mới → Ứng dụng web → Ai có quyền truy cập: **Bất kỳ ai**
 3. Copy URL vào `formEndpoint` trong `config.js`
 
-Nếu bỏ trống, lời chúc khách gửi chỉ hiện trên máy của chính khách đó.
+Nếu bỏ trống, xác nhận tham dự của khách sẽ không được lưu ở đâu cả.
 
 ## Mẹo ảnh
 Nén ảnh xuống ~200–400KB (squoosh.app, định dạng webp), ảnh bìa dọc 9:16.

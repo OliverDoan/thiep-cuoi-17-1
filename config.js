@@ -50,38 +50,10 @@ window.WEDDING = {
       map: "https://maps.google.com/?q=Nh%C3%A0+H%C3%A0ng+Minh+Ph%C3%BA+146+L%C3%AA+V%C4%83n+Vi%E1%BB%87t+T%C4%83ng+Nh%C6%A1n+Ph%C3%BA" },
   ],
 
-  timeline: [
-    { time: "09:00", title: "LỄ THÀNH HÔN", desc: "Hôn lễ được cử hành tại tư gia" },
-    { time: "11:00", title: "ĐÓN KHÁCH", desc: "Gặp gỡ và chụp ảnh cùng cô dâu chú rể tại Nhà hàng Minh Phú" },
-    { time: "12:00", title: "KHAI TIỆC", desc: "Nâng ly chúc mừng ngày vui" },
-  ],
-
-  story: [
-    { tag: "THE FIRST TIME", title: "Lần đầu gặp gỡ", image: "assets/images/photos/ABC05008.jpg",
-      text: "Khoảng cách giữa chúng ta nếu là một ngàn bước thì chỉ cần em đi bước đầu tiên, anh sẽ đi chín trăm chín chín bước còn lại." },
-    { tag: "OUR JOURNEY", title: "Hành trình yêu thương", image: "assets/images/photos/ABC05032.jpg",
-      text: "Thời gian yêu nhau có vui, có buồn, có giận hờn, nhưng chúng mình vẫn luôn nắm chặt tay nhau để trở thành phiên bản tốt hơn." },
-    { tag: "HAPPY ENDING", title: "Về chung một nhà", image: "assets/images/photos/ABC05377.jpg",
-      text: "Chặng đường nào rồi cũng có đích đến. Ngày 17.01.2027, tụi mình chính thức về chung một nhà." },
-  ],
-
   // Ảnh: bỏ ảnh của bạn vào assets/images rồi sửa đường dẫn ở đây
   heroImage: "assets/images/photos/ABC05063.jpg",   // ảnh trong phong bì ở đầu thiệp
   featureImage: "assets/images/photos/ABC05482.jpg", // ảnh lớn giữa 2 khung thông tin
   thanksImage: "assets/images/photos/ABC05216.jpg",  // ảnh nền phần "Thank you" cuối thiệp
-  gallery: [
-    "assets/images/photos/ABC05372.jpg",
-    "assets/images/photos/ABC05008.jpg",
-    "assets/images/photos/ABC05032.jpg",
-    "assets/images/photos/ABC04930.jpg",
-    "assets/images/photos/ABC05063.jpg",
-    "assets/images/photos/ABC05216.jpg",
-    "assets/images/photos/ABC05367.jpg",
-    "assets/images/photos/ABC05377.jpg",
-    "assets/images/photos/ABC05482.jpg",
-    "assets/images/photos/ABC04848.jpg",
-  ],
-
   // TODO: điền số tài khoản thật (và ảnh QR nếu có, ví dụ "assets/images/qr-chure.png")
   gifts: [
     { role: "CHÚ RỂ", name: "Đoàn Viết Thuận", bank: "Ngân hàng", account: "Số tài khoản", qr: "" },
@@ -91,9 +63,6 @@ window.WEDDING = {
   // Nhạc nền: bỏ file mp3 vào assets/music/ (để trống "" nếu không dùng)
   music: "assets/music/song.mp3",
 
-  // Lời chúc hiển thị sẵn (để trống – khách sẽ tự gửi)
-  wishes: [],
-
-  // (Tuỳ chọn) URL Google Apps Script để lưu RSVP + lời chúc vào Google Sheets. Xem README.md.
+  // (Tuỳ chọn) URL Google Apps Script để lưu xác nhận tham dự vào Google Sheets. Xem README.md.
   formEndpoint: "",
 };
