@@ -1,16 +1,30 @@
 /* Bố cục dựng theo khung 412px của mẫu: 1rem = 10px trên khung đó, tự co giãn theo bề ngang màn hình */
+/* Font gốc của mẫu Hồng Phong: mỗi font chỉ có một kiểu thường, chữ đậm/nghiêng do trình duyệt tự tạo giống hệt mẫu */
+@font-face { font-family: "BaskervilleBook"; src: url("assets/fonts/baskervillebook.woff2") format("woff2"); font-weight: normal; font-style: normal; font-display: swap; }
+@font-face { font-family: "Times New Normal"; src: url("assets/fonts/times-new-normal.woff2") format("woff2"); font-weight: normal; font-style: normal; font-display: swap; }
+@font-face { font-family: "Viaoda Libre"; src: url("assets/fonts/viaoda-libre.woff2") format("woff2"); font-weight: normal; font-style: normal; font-display: swap; }
+@font-face { font-family: "The Nautigal"; src: url("assets/fonts/the-nautigal.woff2") format("woff2"); font-weight: normal; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond Gnosis"; src: url("assets/fonts/cormorant-garamond-gnosis.woff2") format("woff2"); font-weight: normal; font-style: normal; font-display: swap; }
+@font-face { font-family: "Monsieur La Doulaise"; src: url("assets/fonts/monsieur-la-doulaise.woff2") format("woff2"); font-weight: normal; font-style: normal; font-display: swap; }
+@font-face { font-family: "Lora Regular"; src: url("assets/fonts/lora-regular.woff2") format("woff2"); font-weight: normal; font-style: normal; font-display: swap; }
+@font-face { font-family: "Aquarelle"; src: url("assets/fonts/aquarelle.woff2") format("woff2"); font-weight: normal; font-style: normal; font-display: swap; }
+@font-face { font-family: "OpeningEnvelopeSerif"; src: url("assets/fonts/envelope-serif.woff2") format("woff2"); font-weight: normal; font-style: normal; font-display: swap; }
 html { font-size: calc(min(100vw, 480px) / 41.2); scroll-behavior: smooth; }
 :root {
   --wine: #590310;
   --wine-2: #511419;
   --cream: #ece4d8;
   --paper: #f1ecdf;
-  --body: "Gelasio", "Times New Roman", serif;
-  --title: "Tinos", "Times New Roman", serif;
+  --body: "BaskervilleBook", "Times New Roman", serif;
+  --title: "Times New Normal", "Times New Roman", serif;
   --display: "Viaoda Libre", "Times New Roman", serif;
   --amp: "The Nautigal", "Monsieur La Doulaise", cursive;
   --script: "Monsieur La Doulaise", "The Nautigal", cursive;
   --sans: "Noto Sans", system-ui, sans-serif;
+  --save: "Cormorant Garamond Gnosis", "Times New Roman", serif;
+  --thanks: "Lora Regular", "Times New Roman", serif;
+  --intro-names: "Aquarelle", cursive;
+  --intro-serif: "OpeningEnvelopeSerif", "Times New Roman", serif;
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,7 +48,7 @@ button { font: inherit; }
 .arch { left: 0; width: 100%; opacity: .34; pointer-events: none; }
 .arch.a1 { top: 28.5rem; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
 .arch.a2 { top: 72.5rem; }
-.save { top: 8.9rem; left: 0; width: 100%; text-align: center; font-family: "Cormorant Garamond", var(--body); font-style: italic; font-size: 2.06rem; line-height: 3.3rem; letter-spacing: .1rem; text-transform: uppercase; color: var(--wine); }
+.save { top: 8.9rem; left: 0; width: 100%; text-align: center; font-family: var(--save); font-style: italic; font-size: 2.06rem; line-height: 3.3rem; letter-spacing: .1rem; text-transform: uppercase; color: var(--wine); }
 .env-back, .env-front { left: 7rem; top: 29.2rem; width: 27.5rem; height: 22.5rem; }
 .env-back { background: #44090f; }
 .env-front { filter: drop-shadow(0 1rem 1.6rem rgba(50, 10, 10, .28)); }
@@ -73,7 +87,7 @@ button { font: inherit; }
 .p2 .when { margin-top: 1.9rem; }
 .when { font-size: 1.48rem; line-height: 2.4rem; text-transform: uppercase; }
 .when .date-row { display: grid; grid-template-columns: 15.3rem 2.5rem 15.3rem; justify-content: center; align-items: center; margin-top: 1.5rem; height: 2.8rem; }
-.when .date-row b { font-family: var(--display); font-weight: 400; font-size: 3.9rem; line-height: 1; justify-self: center; }
+.when .date-row b { font-family: var(--body); font-weight: 400; font-size: 4.12rem; line-height: 1; justify-self: center; }
 .when .year { margin-top: 1.7rem; }
 .when .lunar { margin-top: .9rem; font-size: 1.4rem; line-height: 2.2rem; font-style: italic; text-transform: none; }
 
@@ -116,7 +130,7 @@ button { font: inherit; }
 .thanks img { width: 100%; height: 100%; object-fit: cover; }
 .thanks-text { position: absolute; inset: 0; color: #fff; text-align: center; background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, .6)); }
 .thanks h2 { position: absolute; left: 0; top: 13rem; width: 100%; font-family: var(--script); font-weight: 400; font-size: 3.46rem; line-height: 5.2rem; }
-.thanks p { position: absolute; left: 1.7rem; right: 1.2rem; top: 19.8rem; font-family: "Lora", var(--body); font-size: 1.32rem; line-height: 1.98rem; }
+.thanks p { position: absolute; left: 1.7rem; right: 1.2rem; top: 19.8rem; font-family: var(--thanks); font-size: 1.32rem; line-height: 1.98rem; }
 .signoff { padding: 1.1rem 0 1.4rem; text-align: center; font-style: italic; font-size: 1.4rem; color: #000; }
 
 /* ---------- Hộp thoại ---------- */
@@ -154,8 +168,8 @@ button { font: inherit; }
 /* ---------- Màn mở đầu ---------- */
 body.locked { overflow: hidden; }
 .intro { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: 12vh; background: #fff; cursor: pointer; text-align: center; transition: opacity .9s ease .7s, visibility 0s 1.6s; -webkit-tap-highlight-color: transparent; }
-.intro-lead { font-size: 1.75rem; color: var(--wine); animation: fade 1.2s both; }
-.intro-names { font-family: var(--script); white-space: nowrap; font-size: 3.6rem; line-height: 1.5; color: var(--wine); margin: .2rem 0 .6rem; animation: fade 1.2s .3s both; }
+.intro-lead { font-family: var(--intro-serif); font-size: 1.75rem; letter-spacing: .017em; color: var(--wine); animation: fade 1.2s both; }
+.intro-names { font-family: var(--intro-names); white-space: nowrap; font-size: 2.62rem; line-height: 1.39; letter-spacing: .011em; color: var(--wine); margin: .2rem 0 .6rem; animation: fade 1.2s .3s both; }
 .intro-env { position: relative; width: 30.8rem; height: 22rem; animation: fade 1.2s .6s both; transition: transform .9s ease .5s; }
 .ie-body { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 1.2rem 1.8rem rgba(50, 10, 10, .3)); }
 .ie-flap { position: absolute; left: 0; top: 0; width: 100%; height: 57%; transform-origin: top; transition: transform .7s ease; filter: drop-shadow(0 .3rem .4rem rgba(0, 0, 0, .35)); }
@@ -164,7 +178,7 @@ body.locked { overflow: hidden; }
 .ie-flowers { position: absolute; width: 40%; bottom: -16%; pointer-events: none; }
 .ie-flowers.l { left: -13%; transform: rotate(-12deg); }
 .ie-flowers.r { right: -15%; width: 46%; transform: scaleX(-1) rotate(-8deg); }
-.intro-tap { margin-top: 2.6rem; font-size: 1.4rem; letter-spacing: .05rem; color: var(--wine); animation: blink 1.8s ease-in-out 1.5s infinite both; }
+.intro-tap { font-family: var(--intro-serif); margin-top: 2.6rem; font-size: 1.4rem; letter-spacing: .05rem; color: var(--wine); animation: blink 1.8s ease-in-out 1.5s infinite both; }
 @keyframes blink { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
 @keyframes fade { from { opacity: 0; } }
 .intro.open { opacity: 0; visibility: hidden; pointer-events: none; }
