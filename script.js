@@ -23,6 +23,7 @@
   $("pGroomRole").textContent = W.groomRole || "";
   $("pBrideRole").textContent = W.brideRole || "";
   $("heroDate").textContent = `${pad(day)} . ${pad(month)} . ${year}`;
+  $("introNames").textContent = `${W.groom} & ${W.bride}`;
   $("footNames").textContent = `${W.groom} & ${W.bride}`;
 
   const fam = (label, f) => `<div><h3>${label}</h3>${f.members.map((m) => `<p><small>${esc(m.label)}</small>${esc(m.name)}</p>`).join("")}<p class="addr">${esc(f.address)}</p></div>`;
@@ -79,6 +80,12 @@
       <p class="acc">${esc(g.account)} · ${esc(g.bank)}</p>
       <button class="btn-cream" data-copy="${esc(g.account)}">Sao chép STK</button>
     </div>`).join("");
+
+  // Màn mở đầu: chạm để mở phong bì
+  const intro = $("intro");
+  const openCard = () => { intro.classList.add("open"); document.body.classList.remove("locked"); document.body.classList.add("opened"); };
+  intro.addEventListener("click", openCard);
+  intro.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openCard(); } });
 
   // Countdown
   const tick = () => {

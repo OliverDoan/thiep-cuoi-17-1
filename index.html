@@ -13,7 +13,32 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Monsieur+La+Doulaise&family=The+Nautigal&family=Viaoda+Libre&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body class="locked">
+  <!-- MÀN MỞ ĐẦU: chạm phong bì để mở thiệp -->
+  <div class="intro" id="intro" role="button" tabindex="0" aria-label="Chạm để mở thiệp">
+    <p class="intro-lead">We're getting married!</p>
+    <p class="intro-names" id="introNames"></p>
+    <div class="intro-env">
+      <svg class="ie-body" viewBox="0 0 300 210" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="300" height="210" fill="#44090f" />
+        <polygon points="0,0 150,112 0,210" fill="#571017" />
+        <polygon points="300,0 150,112 300,210" fill="#531015" />
+        <polygon points="0,210 150,98 300,210" fill="#5f141c" />
+      </svg>
+      <svg class="ie-flap" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true">
+        <polygon points="0,0 300,0 150,118" fill="#4c0c13" stroke="#35070b" stroke-width="1" />
+      </svg>
+      <svg class="ie-seal" viewBox="0 0 60 60" aria-hidden="true">
+        <path d="M30 3c6 0 8 4 13 5s9 2 10 8-1 9 1 14-1 10-5 13-5 8-11 9-9-2-14-2-10 0-13-5-1-9-4-14 0-10 3-14 4-9 9-11 6-3 11-3z" fill="#b98a3e" />
+        <circle cx="30" cy="30" r="18" fill="#c99b4c" stroke="#a37630" stroke-width="1.5" />
+        <path d="M30 40c-8-6-11-10-11-14a5.5 5.5 0 0 1 11-2 5.5 5.5 0 0 1 11 2c0 4-3 8-11 14z" fill="none" stroke="#8a5f22" stroke-width="2" stroke-linejoin="round" />
+      </svg>
+      <img class="ie-flowers l" src="assets/images/flowers.svg" alt="" />
+      <img class="ie-flowers r" src="assets/images/flowers.svg" alt="" />
+    </div>
+    <p class="intro-tap">CHẠM ĐỂ MỞ</p>
+  </div>
+
   <main class="card" id="app">
 
     <!-- BÌA: phong bì + tên -->
