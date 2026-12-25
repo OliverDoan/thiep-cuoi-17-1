@@ -5,92 +5,110 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Thiệp cưới</title>
   <meta name="description" content="Trân trọng kính mời bạn đến dự lễ cưới của chúng mình" />
+  <meta name="theme-color" content="#511419" />
   <meta property="og:title" content="Thiệp cưới" />
   <meta property="og:image" content="assets/images/photos/ABC05063.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Monsieur+La+Doulaise&family=The+Nautigal&family=Viaoda+Libre&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="backdrop" id="backdrop"></div>
-
   <main class="card" id="app">
-    <!-- HERO -->
+
+    <!-- BÌA: phong bì + tên -->
     <section class="hero">
-      <img class="hero-img" id="heroImg" alt="Ảnh cưới" />
-      <div class="hero-overlay">
-        <div class="hero-date" id="heroDate"></div>
-        <p class="eyebrow light">SAVE THE DATE</p>
-        <h1 class="script" id="heroNames"></h1>
+      <div class="envelope">
+        <div class="env-back"></div>
+        <figure class="env-photo"><img id="heroImg" alt="Ảnh cưới" /></figure>
+        <img class="env-flowers" src="assets/images/flowers.svg" alt="" />
+        <svg class="env-front" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="0,0 150,96 300,0 300,200 0,200" fill="#5a1017" />
+          <polygon points="0,0 150,96 0,200" fill="#651620" />
+          <polygon points="300,0 150,96 300,200" fill="#611419" />
+          <polygon points="0,200 150,92 300,200" fill="#6d1a23" />
+        </svg>
+        <svg class="env-seal" viewBox="0 0 60 60" aria-hidden="true">
+          <path d="M30 3c6 0 8 4 13 5s9 2 10 8-1 9 1 14-1 10-5 13-5 8-11 9-9-2-14-2-10 0-13-5-1-9-4-14 0-10 3-14 4-9 9-11 6-3 11-3z" fill="#b98a3e" />
+          <circle cx="30" cy="30" r="18" fill="#c99b4c" stroke="#a37630" stroke-width="1.5" />
+          <path d="M30 40c-8-6-11-10-11-14a5.5 5.5 0 0 1 11-2 5.5 5.5 0 0 1 11 2c0 4-3 8-11 14z" fill="none" stroke="#8a5f22" stroke-width="2" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <div class="hero-names">
+        <p class="eyebrow">SAVE THE DATE</p>
+        <h1 class="names">
+          <span id="heroGroom"></span>
+          <span class="amp">&amp;</span>
+          <span id="heroBride"></span>
+        </h1>
+        <p class="hero-date" id="heroDate"></p>
+        <p class="invite">Trân trọng kính mời <strong id="guestName">Quý khách</strong></p>
       </div>
     </section>
 
-    <!-- INVITATION -->
-    <section class="sec center reveal">
-      <p class="eyebrow">WEDDING INVITATION</p>
-      <h2 class="title">TRÂN TRỌNG KÍNH MỜI</h2>
-      <p class="guest" id="guestName">Quý khách</p>
-      <div class="divider"></div>
-      <h3 class="event-title" id="invTitle"></h3>
-      <div class="big-date" id="invDate"></div>
-      <p>Vào lúc <strong id="invTime"></strong></p>
-      <p class="muted" style="font-style:italic" id="invLunar"></p>
-      <p class="venue" id="invPlace"></p>
-      <p class="muted" id="invAddress"></p>
-      <a class="btn-outline" id="invMap" target="_blank" rel="noopener">Chỉ đường</a>
-    </section>
-
-    <!-- FAMILIES -->
-    <section class="sec center reveal">
-      <h2 class="title">HAI BÊN GIA ĐÌNH</h2>
-      <div class="divider"></div>
+    <!-- THÔNG TIN LỄ CƯỚI -->
+    <section class="panel reveal">
+      <img class="panel-flowers right" src="assets/images/flowers.svg" alt="" />
+      <h2 class="panel-title">THÔNG TIN LỄ CƯỚI</h2>
       <div class="families" id="families"></div>
-    </section>
-
-    <!-- EVENTS -->
-    <section class="sec center reveal">
-      <h2 class="title">SỰ KIỆN QUAN TRỌNG</h2>
-      <div class="divider"></div>
-      <div class="events" id="events"></div>
-    </section>
-
-    <!-- TIMELINE + DRESSCODE -->
-    <section class="sec cream reveal">
-      <h2 class="title center">WEDDING TIMELINE</h2>
-      <div class="divider"></div>
-      <ol class="timeline" id="timeline"></ol>
-      <h2 class="title center" style="margin-top:56px">DRESSCODE</h2>
-      <div class="divider"></div>
-      <p class="center" id="dressText"></p>
-      <div class="swatches" id="swatches"></div>
-    </section>
-
-    <!-- COUNTDOWN -->
-    <section class="sec cream center reveal">
-      <h2 class="title">ĐẾM NGƯỢC</h2>
-      <p class="muted">Cùng đếm ngược đến ngày trọng đại</p>
-      <div class="countdown">
-        <div><span id="cdD">0</span><small>NGÀY</small></div>
-        <div><span id="cdH">0</span><small>GIỜ</small></div>
-        <div><span id="cdM">0</span><small>PHÚT</small></div>
-        <div><span id="cdS">0</span><small>GIÂY</small></div>
+      <p class="caps">TRÂN TRỌNG BÁO TIN LỄ THÀNH HÔN<br />CỦA CON CHÚNG TÔI</p>
+      <div class="names light">
+        <span id="pGroom"></span>
+        <small id="pGroomRole"></small>
+        <span class="amp">&amp;</span>
+        <span id="pBride"></span>
+        <small id="pBrideRole"></small>
       </div>
+      <div id="ceremony"></div>
     </section>
 
-    <!-- STORY -->
+    <!-- ẢNH -->
+    <figure class="feature reveal"><img id="featureImg" alt="Ảnh cưới" loading="lazy" /></figure>
+
+    <!-- THÔNG TIN TIỆC CƯỚI -->
+    <section class="panel reveal">
+      <img class="panel-flowers left" src="assets/images/flowers.svg" alt="" />
+      <h2 class="panel-title">THÔNG TIN TIỆC CƯỚI</h2>
+      <div id="party"></div>
+      <div class="countdown">
+        <div><span id="cdD">0</span><small>ngày</small></div>
+        <div><span id="cdH">0</span><small>giờ</small></div>
+        <div><span id="cdM">0</span><small>phút</small></div>
+        <div><span id="cdS">0</span><small>giây</small></div>
+      </div>
+      <div class="calendar" id="calendar"></div>
+      <a class="btn-cream" id="addCal" target="_blank" rel="noopener">Thêm vào lịch</a>
+    </section>
+
+    <!-- ĐỊA ĐIỂM -->
     <section class="sec center reveal">
-      <h2 class="title">CÂU CHUYỆN TÌNH YÊU</h2>
-      <div class="divider"></div>
-      <div class="story" id="story"></div>
+      <h2 class="title">TIỆC CƯỚI TỔ CHỨC TẠI</h2>
+      <p class="venue" id="invPlace"></p>
+      <p class="address" id="invAddress"></p>
+      <div class="map"><iframe id="mapFrame" title="Bản đồ" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <a class="btn" id="invMap" target="_blank" rel="noopener">Chỉ đường</a>
+    </section>
+
+    <!-- LỊCH TRÌNH -->
+    <section class="sec center reveal">
+      <h2 class="title">LỊCH TRÌNH</h2>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <!-- DRESS CODE -->
+    <section class="sec center reveal">
+      <h2 class="title">DRESS CODE</h2>
+      <div class="swatches" id="swatches"></div>
+      <p class="note" id="dressText"></p>
     </section>
 
     <!-- RSVP -->
-    <section class="sec peach reveal">
-      <h2 class="title center">XÁC NHẬN THAM DỰ</h2>
-      <div class="divider"></div>
-      <p class="center">Bạn là người mà tụi mình rất trân trọng. Xác nhận tham gia để tụi mình đón tiếp bạn chu đáo nhất nhé!</p>
-      <form class="form panel" id="rsvpForm">
+    <section class="sec center reveal">
+      <p class="eyebrow">R.S.V.P.</p>
+      <h2 class="title plain">Xác nhận tham dự</h2>
+      <p class="note">Vui lòng xác nhận tham dự để chúng mình chuẩn bị lễ cưới được thuận lợi và trọn vẹn nhất.</p>
+      <form class="form" id="rsvpForm">
         <label>Họ và tên<input name="name" required placeholder="Nhập tên của bạn" /></label>
         <label>Bạn sẽ tham dự chứ?
           <select name="attend">
@@ -108,11 +126,22 @@
       </form>
     </section>
 
-    <!-- GUESTBOOK -->
-    <section class="sec reveal">
-      <h2 class="title center">SỔ LƯU BÚT</h2>
-      <div class="divider"></div>
-      <p class="center">Gửi vài lời thương cho tụi mình nha</p>
+    <!-- CÂU CHUYỆN -->
+    <section class="sec center reveal">
+      <h2 class="title">CÂU CHUYỆN TÌNH YÊU</h2>
+      <div class="story" id="story"></div>
+    </section>
+
+    <!-- ALBUM -->
+    <section class="sec center reveal tight">
+      <h2 class="title">ALBUM ẢNH CƯỚI</h2>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <!-- SỔ LƯU BÚT -->
+    <section class="sec center reveal">
+      <h2 class="title">SỔ LƯU BÚT</h2>
+      <p class="note">Gửi vài lời thương cho tụi mình nha</p>
       <form class="form" id="wishForm">
         <label>Tên của bạn<input name="name" required placeholder="Tên của bạn" /></label>
         <label>Lời chúc<textarea name="text" rows="4" required placeholder="Lời chúc"></textarea></label>
@@ -121,30 +150,30 @@
       <div class="wishes" id="wishes"></div>
     </section>
 
-    <!-- GALLERY -->
-    <section class="sec center reveal" style="padding-left:12px;padding-right:12px">
-      <h2 class="title">KHOẢNH KHẮC NGỌT NGÀO</h2>
-      <div class="divider"></div>
-      <p class="muted">Flex nhẹ những chiếc ảnh cưới của tụi mình nè</p>
-      <div class="gallery" id="gallery"></div>
-    </section>
-
-    <!-- GIFTS -->
+    <!-- MỪNG CƯỚI -->
     <section class="sec center reveal">
-      <h2 class="title">HỘP MỪNG CƯỚI</h2>
-      <div class="divider"></div>
+      <h2 class="title">MỪNG CƯỚI</h2>
+      <svg class="heart" viewBox="0 0 200 170" aria-hidden="true">
+        <defs><clipPath id="heartClip"><path d="M100 160C40 115 10 85 10 50a42 42 0 0 1 90-18 42 42 0 0 1 90 18c0 35-30 65-90 110z" /></clipPath></defs>
+        <g clip-path="url(#heartClip)" stroke="#b3201f" stroke-width="9" stroke-linecap="round" fill="none" opacity=".92">
+          <path d="M-10 40 80 -8M-10 62 120 -6M-6 84 170 -4M2 104 200 6M14 122 206 28M30 138 210 50M50 152 212 72M72 164 214 94M96 172 216 116" />
+        </g>
+      </svg>
       <div class="gifts" id="gifts"></div>
     </section>
 
-    <!-- FOOTER -->
-    <footer class="footer">
-      <h2 class="script" id="footNames"></h2>
-      <p>Sự hiện diện của quý khách làm ngày vui của chúng tôi trở nên ý nghĩa hơn.</p>
-      <p>Xin trân trọng cảm ơn!</p>
+    <!-- CẢM ƠN -->
+    <footer class="thanks">
+      <img id="thanksImg" alt="" loading="lazy" />
+      <div class="thanks-text">
+        <h2>Thank you</h2>
+        <p>Cảm ơn Quý Khách đã dành tình cảm cho gia đình chúng tôi! Sự hiện diện của Quý Khách chính là món quà ý nghĩa nhất, gia đình chúng tôi vô cùng trân quý khi được cùng Quý Khách chia sẻ niềm hạnh phúc trong ngày trọng đại này.</p>
+      </div>
     </footer>
+    <p class="signoff" id="footNames"></p>
   </main>
 
-  <!-- Music -->
+  <!-- Nhạc -->
   <audio id="bgm" loop preload="none"></audio>
   <button class="music-btn" id="musicBtn" aria-label="Bật/tắt nhạc">♪</button>
   <div class="hint" id="hint">Chạm để bật nhạc</div>

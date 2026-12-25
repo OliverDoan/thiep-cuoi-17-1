@@ -4,47 +4,61 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const d = new Date(W.date);
   const pad = (n) => String(n).padStart(2, "0");
-  const names = `${W.groom} &amp; ${W.bride}`;
 
   // Tên khách mời qua link: ?to=Anh%20Tuấn
   const to = new URLSearchParams(location.search).get("to");
   if (to) $("guestName").textContent = to;
 
+  // Ngày giờ theo giờ Việt Nam (không phụ thuộc múi giờ máy khách)
+  const vn = new Date(d.getTime() + 7 * 3600e3);
+  const day = vn.getUTCDate(), month = vn.getUTCMonth() + 1, year = vn.getUTCFullYear();
+  const weekday = ["CHỦ NHẬT", "THỨ HAI", "THỨ BA", "THỨ TƯ", "THỨ NĂM", "THỨ SÁU", "THỨ BẢY"][vn.getUTCDay()];
+
   document.title = `Thiệp cưới ${W.groom} & ${W.bride}`;
   $("heroImg").src = W.heroImage;
-  $("backdrop").style.backgroundImage = `url(${W.heroImage})`;
-  $("heroDate").textContent = `${pad(d.getDate())} ${pad(d.getMonth() + 1)} ${String(d.getFullYear()).slice(2)}`;
-  $("heroNames").innerHTML = names;
-  $("footNames").innerHTML = names;
+  $("featureImg").src = W.featureImage || W.gallery[0] || W.heroImage;
+  $("thanksImg").src = W.thanksImage || W.heroImage;
+  $("heroGroom").textContent = $("pGroom").textContent = W.groom;
+  $("heroBride").textContent = $("pBride").textContent = W.bride;
+  $("pGroomRole").textContent = W.groomRole || "";
+  $("pBrideRole").textContent = W.brideRole || "";
+  $("heroDate").textContent = `${pad(day)} . ${pad(month)} . ${year}`;
+  $("footNames").textContent = `${W.groom} & ${W.bride}`;
+
+  const fam = (label, f) => `<div><h3>${label}</h3>${f.members.map((m) => `<p><small>${esc(m.label)}</small>${esc(m.name)}</p>`).join("")}<p class="addr">${esc(f.address)}</p></div>`;
+  $("families").innerHTML = fam("NHÀ TRAI", W.families.groom) + `<span class="rule"></span>` + fam("NHÀ GÁI", W.families.bride);
+
+  const [ceremony, party] = [W.events[0], W.events[W.events.length - 1]];
+  const when = (e, lead) => `
+    <div class="when">
+      ${lead ? `<p class="caps">${lead}</p>` : ""}
+      <p class="time">VÀO LÚC ${esc(e.time)}</p>
+      <div class="date-row"><span>${weekday}</span><b>${pad(day)}</b><span>THÁNG ${pad(month)}</span></div>
+      <p>NĂM ${year}</p>
+      ${e.lunar ? `<p class="lunar">(${esc(e.lunar)})</p>` : ""}
+    </div>`;
+  $("ceremony").innerHTML = when(ceremony, `${esc(ceremony.name)} ĐƯỢC CỬ HÀNH<br />TẠI ${esc(ceremony.venue)}`);
+  $("party").innerHTML = when(party);
+
+  // Lịch tháng (tuần bắt đầu từ Thứ Hai), đánh dấu ngày cưới
+  const offset = (new Date(Date.UTC(year, month - 1, 1)).getUTCDay() + 6) % 7;
+  const total = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  $("calendar").innerHTML = `<h4>THÁNG ${pad(month)} · ${year}</h4><div class="cal-grid">` +
+    ["T2", "T3", "T4", "T5", "T6", "T7", "CN"].map((x) => `<span class="dow">${x}</span>`).join("") +
+    "<span></span>".repeat(offset) +
+    Array.from({ length: total }, (_, i) => `<span${i + 1 === day ? ' class="on"' : ""}>${i + 1}</span>`).join("") + "</div>";
 
   const inv = W.invitation;
-  $("invTitle").textContent = inv.title;
-  $("invDate").textContent = `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
-  $("invTime").textContent = inv.time;
+  const stamp = (t) => t.toISOString().replace(/[-:]|\.\d{3}/g, "");
+  $("addCal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+    `&text=${encodeURIComponent(`Đám cưới ${W.groom} & ${W.bride}`)}` +
+    `&dates=${stamp(d)}/${stamp(new Date(d.getTime() + 3 * 3600e3))}` +
+    `&location=${encodeURIComponent(`${inv.place}, ${inv.address}`)}`;
+
   $("invPlace").textContent = inv.place;
   $("invAddress").textContent = inv.address;
   $("invMap").href = inv.map;
-
-  const fam = (label, f) => `<div><h3>${label}</h3>${f.members.map((m) => `<p>${esc(m.label)}: <strong>${esc(m.name)}</strong></p>`).join("")}<p class="muted" style="margin-top:8px;font-size:14px">${esc(f.address)}</p></div>`;
-  $("families").innerHTML = fam("NHÀ TRAI", W.families.groom) + fam("NHÀ GÁI", W.families.bride) + `
-    <div class="couple">
-      <p class="muted">Trân trọng báo tin Lễ Thành Hôn của con chúng tôi</p>
-      <p class="couple-name script">${esc(W.groomFull)}</p>
-      <p class="couple-role">${esc(W.groomRole)} <span class="script">&amp;</span> ${esc(W.brideRole)}</p>
-      <p class="couple-name script">${esc(W.brideFull)}</p>
-    </div>`;
-  if (W.invitation.lunar) $("invLunar").textContent = `(${W.invitation.lunar})`;
-
-  $("events").innerHTML = W.events.map((e) => `
-    <div class="event">
-      <h3>${esc(e.name)}</h3>
-      <div class="time">${esc(e.time)}</div>
-      <div><strong>${esc(e.date)}</strong></div>
-      <p class="lunar">(${esc(e.lunar)})</p>
-      <p class="venue">${esc(e.venue)}</p>
-      <p class="muted">${esc(e.address)}</p>
-      <a class="btn-outline" href="${esc(e.map)}" target="_blank" rel="noopener">Chỉ đường</a>
-    </div>`).join("");
+  $("mapFrame").src = `https://maps.google.com/maps?q=${encodeURIComponent(inv.mapQuery || `${inv.place.replace(/\s*\(.*\)/, "")}, ${inv.address}`)}&z=16&output=embed`;
 
   $("timeline").innerHTML = W.timeline.map((t) => `
     <li><span class="t">${esc(t.time)}</span><div><h4>${esc(t.title)}</h4><p>${esc(t.desc)}</p></div></li>`).join("");
@@ -52,7 +66,7 @@
   $("swatches").innerHTML = W.dresscode.colors.map((c) => `<span style="background:${esc(c)}"></span>`).join("");
 
   $("story").innerHTML = W.story.map((s) => `
-    <div class="reveal"><img src="${esc(s.image)}" alt="${esc(s.title)}" loading="lazy" />
+    <div class="reveal"><figure><img src="${esc(s.image)}" alt="${esc(s.title)}" loading="lazy" /></figure>
       <p class="eyebrow">${esc(s.tag)}</p><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join("");
 
   $("gallery").innerHTML = W.gallery.map((src) => `<img src="${esc(src)}" alt="Ảnh cưới" loading="lazy" />`).join("");
@@ -63,7 +77,7 @@
       <div class="name">${esc(g.name)}</div>
       ${g.qr ? `<img src="${esc(g.qr)}" alt="QR ${esc(g.name)}" />` : ""}
       <p class="acc">${esc(g.account)} · ${esc(g.bank)}</p>
-      <button class="btn-outline" data-copy="${esc(g.account)}">Sao chép STK</button>
+      <button class="btn-cream" data-copy="${esc(g.account)}">Sao chép STK</button>
     </div>`).join("");
 
   // Countdown

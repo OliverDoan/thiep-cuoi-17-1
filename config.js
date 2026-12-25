@@ -58,7 +58,7 @@ window.WEDDING = {
 
   dresscode: {
     text: "Hãy chọn một bộ cánh thật xinh theo bảng màu để chung vui cùng tụi mình nha!",
-    colors: ["#fbf6ec", "#efe0c2", "#d8b778", "#c9a14a", "#8c6a2f"],
+    colors: ["#000000", "#8f0f12", "#511419"],
   },
 
   story: [
@@ -71,7 +71,9 @@ window.WEDDING = {
   ],
 
   // Ảnh: bỏ ảnh của bạn vào assets/images rồi sửa đường dẫn ở đây
-  heroImage: "assets/images/photos/ABC05063.jpg",
+  heroImage: "assets/images/photos/ABC05063.jpg",   // ảnh trong phong bì ở đầu thiệp
+  featureImage: "assets/images/photos/ABC05482.jpg", // ảnh lớn giữa 2 khung thông tin
+  thanksImage: "assets/images/photos/ABC05216.jpg",  // ảnh nền phần "Thank you" cuối thiệp
   gallery: [
     "assets/images/photos/ABC05372.jpg",
     "assets/images/photos/ABC05008.jpg",
