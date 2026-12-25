@@ -132,8 +132,6 @@ body.locked { overflow: hidden; }
 .timeline h4 { font-size: 16px; letter-spacing: .08em; }
 .timeline p { font-size: 15px; color: var(--muted); }
 
-.swatches { display: flex; justify-content: center; gap: 26px; margin: 6px 0 16px; }
-.swatches span { width: 52px; height: 52px; border-radius: 50%; box-shadow: 0 4px 10px rgba(0, 0, 0, .2); }
 
 .form { display: grid; gap: 14px; margin: 22px auto 0; max-width: 380px; text-align: left; padding: 22px 18px; border-radius: 22px; background: rgba(255, 255, 255, .5); border: 1px solid rgba(81, 20, 25, .12); }
 .form label { display: grid; gap: 6px; font-family: var(--sans); font-size: 13px; font-weight: 500; color: var(--ink); }
@@ -208,9 +206,6 @@ body.opened .env-flowers { animation: fade 1.8s .9s both, bounceY 4.7s 2.7s ease
 .env-seal { animation: sealPulse 2.4s ease-in-out infinite; }
 @keyframes sealPulse { 50% { scale: 1.08; } }
 .panel-flowers.in { animation: sway 5s 1.2s ease-in-out infinite; }
-.swatches span.in { animation: floatY 2s ease-in-out infinite; }
-.swatches span.in:nth-child(2n) { animation-delay: .35s; }
-.swatches span.in:nth-child(3n) { animation-delay: .7s; }
 .heart.in { animation: wobble 4s 2.4s ease-in-out infinite; }
 .scribble { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.4s ease .3s; }
 .heart.in .scribble { stroke-dashoffset: 0; }
@@ -219,6 +214,5 @@ body.opened .env-flowers { animation: fade 1.8s .9s both, bounceY 4.7s 2.7s ease
 @media (prefers-reduced-motion: reduce) {
   .anim { opacity: 1; translate: none; scale: none; transition: none; }
   .scribble { stroke-dashoffset: 0; transition: none; }
-  .env-photo, .env-flowers, .env-seal, .heart, .cal-grid .on, .ie-seal, .intro-tap, .panel-flowers, .swatches span { animation: none !important; }
-}
+  .env-photo, .env-flowers, .env-seal, .heart, .cal-grid .on, .ie-seal, .intro-tap, .panel-flowers, }
 @media (max-width: 360px) { .panel { margin-left: 10px; margin-right: 10px; } .families p { font-size: 15px; } }

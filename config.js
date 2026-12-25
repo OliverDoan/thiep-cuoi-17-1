@@ -56,11 +56,6 @@ window.WEDDING = {
     { time: "12:00", title: "KHAI TIỆC", desc: "Nâng ly chúc mừng ngày vui" },
   ],
 
-  dresscode: {
-    text: "Hãy chọn một bộ cánh thật xinh theo bảng màu để chung vui cùng tụi mình nha!",
-    colors: ["#000000", "#8f0f12", "#511419"],
-  },
-
   story: [
     { tag: "THE FIRST TIME", title: "Lần đầu gặp gỡ", image: "assets/images/photos/ABC05008.jpg",
       text: "Khoảng cách giữa chúng ta nếu là một ngàn bước thì chỉ cần em đi bước đầu tiên, anh sẽ đi chín trăm chín chín bước còn lại." },

@@ -63,8 +63,6 @@
 
   $("timeline").innerHTML = W.timeline.map((t) => `
     <li><span class="t">${esc(t.time)}</span><div><h4>${esc(t.title)}</h4><p>${esc(t.desc)}</p></div></li>`).join("");
-  $("dressText").textContent = W.dresscode.text;
-  $("swatches").innerHTML = W.dresscode.colors.map((c) => `<span style="background:${esc(c)}"></span>`).join("");
 
   $("story").innerHTML = W.story.map((s) => `
     <div><figure><img src="${esc(s.image)}" alt="${esc(s.title)}" loading="lazy" /></figure>
@@ -166,7 +164,7 @@
   mark(".panel-title, .panel > .caps, .panel .names > *, .when > *, .countdown > div, #addCal", "up");
   mark(".families > div:first-child, .timeline li:nth-child(odd)", "left");
   mark(".families > div:last-child, .timeline li:nth-child(even)", "right");
-  mark(".panel-flowers, .swatches span, .gallery img", "zoom", 0.15);
+  mark(".panel-flowers, .gallery img", "zoom", 0.15);
   mark(".sec > .title, .sec > .eyebrow, .sec > .note, .sec > .venue, .sec > .address, .sec > .btn, .story > div, .gift, .thanks-text > *", "up");
   mark(".thanks, .signoff", "fade", 0);
   const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: 0.12 });
