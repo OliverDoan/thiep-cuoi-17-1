@@ -67,7 +67,7 @@
   $("swatches").innerHTML = W.dresscode.colors.map((c) => `<span style="background:${esc(c)}"></span>`).join("");
 
   $("story").innerHTML = W.story.map((s) => `
-    <div class="reveal"><figure><img src="${esc(s.image)}" alt="${esc(s.title)}" loading="lazy" /></figure>
+    <div><figure><img src="${esc(s.image)}" alt="${esc(s.title)}" loading="lazy" /></figure>
       <p class="eyebrow">${esc(s.tag)}</p><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join("");
 
   $("gallery").innerHTML = W.gallery.map((src) => `<img src="${esc(src)}" alt="Ảnh cưới" loading="lazy" />`).join("");
@@ -83,7 +83,12 @@
 
   // Màn mở đầu: chạm để mở phong bì
   const intro = $("intro");
-  const openCard = () => { intro.classList.add("open"); document.body.classList.remove("locked"); document.body.classList.add("opened"); };
+  let startAnims = () => {};
+  const openCard = () => {
+    if (intro.classList.contains("open")) return;
+    intro.classList.add("open"); document.body.classList.remove("locked"); document.body.classList.add("opened");
+    setTimeout(() => startAnims(), 900);
+  };
   intro.addEventListener("click", openCard);
   intro.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openCard(); } });
 
@@ -150,7 +155,20 @@
   document.addEventListener("click", firstTouch, { once: true });
   document.addEventListener("touchstart", firstTouch, { once: true });
 
-  // Hiệu ứng cuộn
-  const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("visible"); io.unobserve(en.target); } }), { threshold: 0.12 });
-  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  // Hiệu ứng xuất hiện từng phần tử khi cuộn tới (bắt đầu sau khi mở phong bì)
+  const mark = (sel, type, step = 0.1) => document.querySelectorAll(sel).forEach((el) => {
+    const i = [...el.parentNode.children].indexOf(el);
+    el.classList.add("anim", type);
+    el.style.setProperty("--d", `${(i % 6) * step}s`);
+  });
+  mark(".hero-names > .eyebrow, .hero-names .names > *, .hero-date, .invite", "up", 0.18);
+  mark(".panel, .feature, .calendar, .map, .form, .heart", "zoom", 0);
+  mark(".panel-title, .panel > .caps, .panel .names > *, .when > *, .countdown > div, #addCal", "up");
+  mark(".families > div:first-child, .timeline li:nth-child(odd)", "left");
+  mark(".families > div:last-child, .timeline li:nth-child(even)", "right");
+  mark(".panel-flowers, .swatches span, .gallery img", "zoom", 0.15);
+  mark(".sec > .title, .sec > .eyebrow, .sec > .note, .sec > .venue, .sec > .address, .sec > .btn, .story > div, .gift, .thanks-text > *", "up");
+  mark(".thanks, .signoff", "fade", 0);
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: 0.12 });
+  startAnims = () => document.querySelectorAll(".anim").forEach((el) => io.observe(el));
 })();
