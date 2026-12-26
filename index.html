@@ -16,42 +16,28 @@
 <body class="locked">
   <!-- MÀN MỞ ĐẦU: chạm phong bì để mở thiệp -->
   <div class="intro" id="intro" role="button" tabindex="0" aria-label="Chạm để mở thiệp">
-    <p class="intro-lead">We're getting married!</p>
-    <p class="intro-names" id="introNames"></p>
-    <div class="intro-env">
-      <svg class="ie-body" viewBox="0 0 300 210" preserveAspectRatio="none" aria-hidden="true">
-        <rect width="300" height="210" fill="#44090f" />
-        <polygon points="0,0 150,112 0,210" fill="#571017" />
-        <polygon points="300,0 150,112 300,210" fill="#531015" />
-        <polygon points="0,210 150,98 300,210" fill="#5f141c" />
-      </svg>
-      <svg class="ie-flap" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true">
-        <polygon points="0,0 300,0 150,118" fill="#4c0c13" stroke="#35070b" stroke-width="1" />
-      </svg>
-      <svg class="ie-seal" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 3c6 0 8 4 13 5s9 2 10 8-1 9 1 14-1 10-5 13-5 8-11 9-9-2-14-2-10 0-13-5-1-9-4-14 0-10 3-14 4-9 9-11 6-3 11-3z" fill="#b98a3e" /><circle cx="30" cy="30" r="18" fill="#c99b4c" stroke="#a37630" stroke-width="1.5" /><path d="M30 40c-8-6-11-10-11-14a5.5 5.5 0 0 1 11-2 5.5 5.5 0 0 1 11 2c0 4-3 8-11 14z" fill="none" stroke="#8a5f22" stroke-width="2" stroke-linejoin="round" /></svg>
-      <img class="ie-flowers l" src="assets/images/flowers-small.webp" alt="" />
-      <img class="ie-flowers r" src="assets/images/flowers-small.webp" alt="" />
+    <div class="cover">
+      <img class="cv-flap" src="assets/images/cover-flap.webp" alt="" />
+      <p class="cv-kicker">Trân trọng kính mời</p>
+      <p class="cv-guest" id="coverGuest"></p>
+      <p class="cv-date" id="coverDate"></p>
+      <img class="cv-seal" src="assets/images/cover-seal.webp" alt="" />
+      <p class="cv-tap" id="coverTap">Chạm để mở</p>
+      <p class="cv-names" id="introNames"></p>
     </div>
-    <p class="intro-tap">CHẠM ĐỂ MỞ</p>
   </div>
 
   <main class="card" id="app">
 
     <!-- BÌA -->
     <section class="hero">
-      <img class="arch a1" src="assets/images/architecture.webp" alt="" />
-      <img class="arch a2" src="assets/images/architecture.webp" alt="" />
+      <img class="arch a1" src="assets/images/building.webp" alt="" />
+      <img class="arch a2" src="assets/images/building.webp" alt="" />
       <p class="save">Save the date</p>
-      <div class="env-back"></div>
-      <img class="env-flowers" src="assets/images/flowers.webp" alt="" />
+      <img class="env-back" src="assets/images/envelope-back.webp" alt="" />
+      <img class="env-flowers" src="assets/images/bouquet.webp" alt="" />
       <figure class="env-photo"><img id="heroImg" alt="Ảnh cưới" /></figure>
-      <svg class="env-front" viewBox="0 0 275 225" preserveAspectRatio="none" aria-hidden="true">
-        <polygon points="0,0 137.5,110 275,0 275,225 0,225" fill="#5a1017" />
-        <polygon points="0,0 137.5,110 0,225" fill="#651620" />
-        <polygon points="275,0 137.5,110 275,225" fill="#611419" />
-        <polygon points="0,225 137.5,104 275,225" fill="#6d1a23" />
-      </svg>
-      <svg class="env-seal" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 3c6 0 8 4 13 5s9 2 10 8-1 9 1 14-1 10-5 13-5 8-11 9-9-2-14-2-10 0-13-5-1-9-4-14 0-10 3-14 4-9 9-11 6-3 11-3z" fill="#b98a3e" /><circle cx="30" cy="30" r="18" fill="#c99b4c" stroke="#a37630" stroke-width="1.5" /><path d="M30 40c-8-6-11-10-11-14a5.5 5.5 0 0 1 11-2 5.5 5.5 0 0 1 11 2c0 4-3 8-11 14z" fill="none" stroke="#8a5f22" stroke-width="2" stroke-linejoin="round" /></svg>
+      <img class="env-front" src="assets/images/envelope-front.webp" alt="" />
       <h1 class="names">
         <span class="n1" id="heroGroom"></span>
         <span class="amp">&amp;</span>
@@ -62,7 +48,7 @@
 
     <!-- THÔNG TIN LỄ CƯỚI -->
     <section class="panel p1">
-      <img class="panel-flowers right" src="assets/images/flowers-small.webp" alt="" />
+      <img class="panel-flowers right" src="assets/images/bouquet.webp" alt="" />
       <h2 class="title">Thông tin lễ cưới</h2>
       <div class="families" id="families"></div>
       <p class="caps announce">TRÂN TRỌNG BÁO TIN LỄ THÀNH HÔN<br />CỦA CON CHÚNG TÔI</p>
@@ -75,14 +61,16 @@
       <div class="when" id="ceremony"></div>
     </section>
 
+
     <!-- ẢNH -->
     <figure class="feature"><img id="featureImg" alt="Ảnh cưới" loading="lazy" /></figure>
 
     <!-- THÔNG TIN TIỆC CƯỚI -->
     <section class="panel p2">
-      <img class="panel-flowers left" src="assets/images/flowers-small.webp" alt="" />
+      <img class="panel-flowers left" src="assets/images/bouquet.webp" alt="" />
       <h2 class="title">Thông tin tiệc cưới</h2>
       <div class="when" id="party"></div>
+      <p class="countdown-lead">Đếm ngược khoảnh khắc chung đôi</p>
       <div class="countdown">
         <div><span id="cdD">0</span><small>ngày</small></div>
         <div><span id="cdH">0</span><small>giờ</small></div>
@@ -102,8 +90,7 @@
 
     <!-- RSVP -->
     <section class="rsvp">
-      <img class="arch a3" src="assets/images/architecture.webp" alt="" />
-      <p class="rsvp-eyebrow">R.S.V.P.</p>
+      <img class="arch a3" src="assets/images/building.webp" alt="" />
       <h2 class="rsvp-title">Xác nhận tham dự</h2>
       <p class="rsvp-text">Vui lòng xác nhận tham dự để chúng mình chuẩn bị lễ cưới được thuận lợi và trọn vẹn nhất.</p>
       <button class="rsvp-btn" type="button" data-open="rsvpModal">
@@ -112,26 +99,12 @@
       </button>
     </section>
 
-    <!-- MỪNG CƯỚI -->
-    <section class="gift-sec">
-      <h2 class="title dark">Mừng cưới</h2>
-      <button class="heart-btn" type="button" data-open="giftModal" aria-label="Xem thông tin mừng cưới">
-        <svg class="heart" viewBox="0 0 200 170" aria-hidden="true">
-          <defs>
-            <clipPath id="heartClip"><path d="M100 162C38 116 8 86 8 50a44 44 0 0 1 92-18 44 44 0 0 1 92 18c0 36-30 66-92 112z" /></clipPath>
-            <filter id="crayon" x="-5%" y="-5%" width="110%" height="110%">
-              <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n" />
-              <feDisplacementMap in="SourceGraphic" in2="n" scale="5" result="d" />
-              <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.7" result="m" />
-              <feComposite in="d" in2="m" operator="in" />
-            </filter>
-          </defs>
-          <g clip-path="url(#heartClip)" filter="url(#crayon)">
-            <path class="scribble" pathLength="1" fill="none" stroke="#b3201f" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"
-              d="M22 22 4 44 62 8 2 66 96 14 6 88 132 12 14 108 168 8 28 124 190 22 44 138 198 44 62 150 196 66 80 160 190 90 96 168 176 112 110 172" />
-          </g>
-        </svg>
-      </button>
+    <!-- ALBUM ẢNH -->
+    <section class="gallery-sec" id="gallerySec">
+      <h2 class="title dark gallery-title">Khoảnh khắc<br />ngọt ngào</h2>
+      <i class="gallery-rule"></i>
+      <p class="gallery-sub" id="galleryNote"></p>
+      <div class="gallery" id="gallery"></div>
     </section>
 
     <!-- CẢM ƠN -->
@@ -169,19 +142,9 @@
     </div>
   </div>
 
-  <!-- Hộp thoại mừng cưới -->
-  <div class="modal" id="giftModal" aria-hidden="true">
-    <div class="modal-box" role="dialog" aria-modal="true" aria-label="Mừng cưới">
-      <button class="modal-x" type="button" data-close aria-label="Đóng">×</button>
-      <h3>Mừng cưới</h3>
-      <div class="gifts" id="gifts"></div>
-    </div>
-  </div>
-
   <!-- Nhạc -->
   <audio id="bgm" loop preload="none"></audio>
   <button class="music-btn" id="musicBtn" aria-label="Bật/tắt nhạc"><i></i><i></i><i></i><i></i></button>
-  <div class="toast" id="toast"></div>
 
   <script src="config.js"></script>
   <script src="script.js"></script>

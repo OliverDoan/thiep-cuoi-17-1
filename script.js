@@ -16,21 +16,40 @@
 
   document.title = `Thiệp cưới ${W.groom} & ${W.bride}`;
   $("heroImg").src = W.heroImage;
+  $("heroImg").style.setProperty("--hero-zoom", Number(W.heroZoom) > 0 ? Number(W.heroZoom) : 1);
+  if (W.heroPosition) $("heroImg").style.setProperty("--hero-pos", W.heroPosition);
   $("featureImg").src = W.featureImage || W.heroImage;
   $("thanksImg").src = W.thanksImage || W.heroImage;
+
+  // Album ảnh
+  const photos = Array.isArray(W.gallery) ? W.gallery.filter((ph) => ph && ph.src) : [];
+  if (photos.length) {
+    $("galleryNote").textContent = W.galleryNote || "";
+    $("gallery").append(...photos.map((ph) => {
+      const img = new Image();
+      img.loading = "lazy"; img.alt = "Ảnh cưới";
+      if (ph.w && ph.h) { img.width = ph.w; img.height = ph.h; }
+      img.src = ph.src;
+      return img;
+    }));
+  } else {
+    $("gallerySec").remove();
+  }
   $("heroGroom").textContent = $("pGroom").textContent = W.groom;
   $("heroBride").textContent = $("pBride").textContent = W.bride;
   $("introNames").textContent = `${W.groom} & ${W.bride}`;
+  // Bìa: ngày cưới dạng 17.01.2027 và tên khách mời (nếu link có ?to=...)
+  $("coverDate").textContent = [day, month, year].map((n) => String(n).padStart(2, "0")).join(".");
+  if (to) $("coverGuest").textContent = to; else $("coverGuest").remove();
   $("footNames").textContent = `${W.groom} & ${W.bride}`;
 
-  // Hai bên gia đình: nếu chỉ có "Ông", "Bà" thì gộp thành một dòng "Ông Bà" như mẫu
+  // Hai bên gia đình: chức danh đứng cùng hàng với tên
   const fam = (f) => {
-    const simple = f.members.every((m) => /^(ông|bà)$/i.test(m.label.trim()));
-    const rows = simple
-      ? `<small>${f.members.map((m) => esc(m.label)).join(" ")}</small>` + f.members.map((m) => `<b>${esc(m.name)}</b>`).join("")
-      : f.members.map((m) => `<small>${esc(m.label)}</small><b>${esc(m.name)}</b>`).join("");
-    return `<div>${rows}<span class="addr">${esc(f.address)}</span></div>`;
+    const rows = f.members.map((m) => `<p class="mem"><small>${esc(m.label)}:</small> <b>${esc(m.name)}</b></p>`).join("");
+    return `<div><div class="mems">${rows}</div><span class="addr">${esc(f.address)}</span></div>`;
   };
+  // Giữ chỗ theo bên có nhiều người hơn để địa chỉ hai bên bắt đầu cùng một hàng
+  $("families").style.setProperty("--fam-rows", Math.max(W.families.groom.members.length, W.families.bride.members.length));
   $("families").innerHTML = fam(W.families.groom) + `<span class="rule"></span>` + fam(W.families.bride);
 
   const [ceremony, party] = [W.events[0], W.events[W.events.length - 1]];
@@ -60,15 +79,6 @@
   $("invAddress").textContent = inv.address;
   $("mapFrame").src = `https://maps.google.com/maps?q=${encodeURIComponent(inv.mapQuery || `${inv.place.replace(/\s*\(.*\)/, "")}, ${inv.address}`)}&z=16&output=embed`;
 
-  $("gifts").innerHTML = W.gifts.map((g) => `
-    <div class="gift">
-      <h4>${esc(g.role)}</h4>
-      <div class="name">${esc(g.name)}</div>
-      ${g.qr ? `<img src="${esc(g.qr)}" alt="QR ${esc(g.name)}" />` : ""}
-      <p class="acc">${esc(g.account)} · ${esc(g.bank)}</p>
-      <button type="button" data-copy="${esc(g.account)}">Sao chép STK</button>
-    </div>`).join("");
-
   // Đếm ngược
   const tick = () => {
     const diff = Math.max(0, d - new Date()) / 1000;
@@ -79,12 +89,9 @@
   };
   tick(); setInterval(tick, 1000);
 
-  // Toast, sao chép, hộp thoại
-  const toast = (msg) => { const t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2000); };
+  // Hộp thoại
   const closeModals = () => document.querySelectorAll(".modal.open").forEach((m) => { m.classList.remove("open"); m.setAttribute("aria-hidden", "true"); });
   document.addEventListener("click", (e) => {
-    const copy = e.target.closest("[data-copy]");
-    if (copy) return void navigator.clipboard?.writeText(copy.dataset.copy).then(() => toast("Đã sao chép số tài khoản"));
     const opener = e.target.closest("[data-open]");
     if (opener) { const m = $(opener.dataset.open); m.classList.add("open"); m.setAttribute("aria-hidden", "false"); return; }
     if (e.target.closest("[data-close]") || e.target.classList.contains("modal")) closeModals();
@@ -115,24 +122,26 @@
     el.style.setProperty("--d", `${(i % 6) * step}s`);
   });
   mark(".save", "down", 0);
-  mark(".arch, .thanks, .signoff, .env-back, .env-front, .env-seal", "fade", 0);
+  mark(".arch, .thanks, .signoff, .env-back, .env-front", "fade", 0);
   mark(".env-photo", "up", 0.12);
   mark(".env-flowers, .panel-flowers", "zoom", 0.15);
   mark(".hero .names > *, .invite", "up", 0.2);
-  mark(".panel, .feature, .calendar, .map, .heart-btn", "zoom", 0);
-  mark(".panel .title, .panel .caps, .panel .names > *, .when > *, .countdown > div, #addCal", "up");
+  mark(".panel, .feature, .calendar, .map", "zoom", 0);
+  mark(".panel .title, .panel .caps, .panel .names > *, .when > *, .countdown-lead, .countdown > div, #addCal", "up");
   mark(".families > div:first-child", "left");
   mark(".families > div:last-child", "right");
-  mark(".venue-sec > .title, .address, .rsvp > :not(.arch), .gift-sec > .title, .thanks-text > *", "up");
+  mark(".venue-sec > .title, .address, .rsvp > :not(.arch), .gallery-sec > :not(.gallery), .thanks-text > *", "up");
+  mark(".gallery img", "zoom", 0);
   const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: 0.12 });
 
   // Màn mở đầu: chạm để mở phong bì
   const intro = $("intro");
   const openCard = () => {
-    if (intro.classList.contains("open")) return;
-    intro.classList.add("open"); document.body.classList.remove("locked");
+    if (intro.classList.contains("opening")) return;
+    intro.classList.add("opening"); $("coverTap").textContent = "Đang mở...";
+    setTimeout(() => { intro.classList.add("open"); document.body.classList.remove("locked"); }, 700);
     if (W.music) play();
-    setTimeout(() => document.querySelectorAll(".anim").forEach((el) => io.observe(el)), 900);
+    setTimeout(() => document.querySelectorAll(".anim").forEach((el) => io.observe(el)), 1500);
   };
   intro.addEventListener("click", openCard);
   intro.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openCard(); } });

@@ -8,6 +8,7 @@
 @font-face { font-family: "Monsieur La Doulaise"; src: url("assets/fonts/monsieur-la-doulaise.woff2") format("woff2"); font-weight: normal; font-style: normal; font-display: swap; }
 @font-face { font-family: "Lora Regular"; src: url("assets/fonts/lora-regular.woff2") format("woff2"); font-weight: normal; font-style: normal; font-display: swap; }
 @font-face { font-family: "Aquarelle"; src: url("assets/fonts/aquarelle.woff2") format("woff2"); font-weight: normal; font-style: normal; font-display: swap; }
+@font-face { font-family: "OpeningEnvelopeSerif2"; src: url("assets/fonts/envelope-serif2.woff2") format("woff2"); font-weight: normal; font-style: normal; font-display: swap; }
 @font-face { font-family: "OpeningEnvelopeSerif"; src: url("assets/fonts/envelope-serif.woff2") format("woff2"); font-weight: normal; font-style: normal; font-display: swap; }
 html { font-size: calc(min(100vw, 480px) / 41.2); scroll-behavior: smooth; }
 :root {
@@ -45,17 +46,17 @@ button { font: inherit; }
 /* ---------- Bìa ---------- */
 .hero { position: relative; height: 89.5rem; }
 .hero > * { position: absolute; }
-.arch { left: 0; width: 100%; opacity: .34; pointer-events: none; }
-.arch.a1 { top: 28.5rem; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
-.arch.a2 { top: 72.5rem; }
+.arch { left: -4.71rem; width: 50.62rem; max-width: none; opacity: .24; pointer-events: none; }
+.arch.a1 { top: 21.69rem; }
+.arch.a2 { top: 70.56rem; left: -3.93rem; }
 .save { top: 8.9rem; left: 0; width: 100%; text-align: center; font-family: var(--save); font-style: italic; font-size: 2.06rem; line-height: 3.3rem; letter-spacing: .1rem; text-transform: uppercase; color: var(--wine); }
-.env-back, .env-front { left: 7rem; top: 29.2rem; width: 27.5rem; height: 22.5rem; }
-.env-back { background: #44090f; }
-.env-front { filter: drop-shadow(0 1rem 1.6rem rgba(50, 10, 10, .28)); }
-.env-photo { left: 14.05rem; top: 19.75rem; width: 19.8rem; height: 26.5rem; padding: .6rem; background: #fff; transform: rotate(8deg); box-shadow: 0 .6rem 1.8rem rgba(0, 0, 0, .18); }
-.env-photo img { width: 100%; height: 100%; object-fit: cover; }
-.env-flowers { left: -.4rem; top: 16.8rem; width: 18.4rem; z-index: 2; }
-.env-seal { z-index: 3; left: 18.4rem; top: 38.4rem; width: 4.6rem; filter: drop-shadow(0 .2rem .3rem rgba(0, 0, 0, .35)); }
+/* Phong bì của mẫu: mặt sau có nắp ren, mặt trước có con dấu; ảnh và hoa kẹp ở giữa */
+.env-back { left: 6.85rem; top: 17.06rem; width: 27.5rem; height: 31.72rem; filter: drop-shadow(0 1rem 1.6rem rgba(50, 10, 10, .28)); }
+.env-front { z-index: 2; left: 6.86rem; top: 30.65rem; width: 27.5rem; height: 18.13rem; }
+.env-photo { left: 15.06rem; top: 15.07rem; width: 19.28rem; height: 26.26rem; border: .57rem solid #fff; background: #fff; transform: rotate(9.39deg); box-shadow: 0 .6rem 1.8rem rgba(0, 0, 0, .18); }
+.env-photo { overflow: hidden; }
+.env-photo img { width: 100%; height: 100%; object-fit: cover; object-position: var(--hero-pos, 50% 50%); transform: scale(var(--hero-zoom, 1)); transform-origin: 50% 100%; }
+.env-flowers { left: 4.52rem; top: 13.22rem; width: 11.47rem; z-index: 1; transform: rotate(-18.5deg); }
 .hero .names { left: 0; top: 70.2rem; width: 100%; height: 15.6rem; color: var(--wine-2); }
 .hero .names span { position: absolute; left: 0; width: 100%; }
 .hero .names .n1 { top: 0; }
@@ -67,15 +68,16 @@ button { font: inherit; }
 .panel { position: relative; z-index: 1; width: 38rem; margin: 0 auto; border-radius: 2.87rem; background: var(--wine-2); color: var(--cream); text-align: center; }
 .panel.p1 { padding: 2.1rem 0 4.6rem; }
 .panel.p2 { padding: 2.5rem 0 3.9rem; }
-.panel-flowers { position: absolute; z-index: 2; width: 11.5rem; pointer-events: none; }
-.panel-flowers.right { right: -3.4rem; bottom: 34rem; transform: rotate(14deg); }
-.panel-flowers.left { left: -3.6rem; top: 27.4rem; transform: rotate(-14deg) scaleX(-1); }
+.panel-flowers { position: absolute; z-index: 2; width: 9.54rem; pointer-events: none; }
+.panel-flowers.right { right: -2.5rem; top: 37.5rem; transform: rotate(8deg); }
+.panel-flowers.left { left: -3.29rem; top: 19.06rem; transform: rotate(-7.13deg); }
 
-.families { display: grid; grid-template-columns: 14.4rem 1px 14.4rem; justify-content: center; column-gap: 3.1rem; font-size: 1.4rem; line-height: 2.24rem; }
+.families { display: grid; grid-template-columns: 17.4rem 1px 17.4rem; justify-content: center; column-gap: 1rem; font-size: 1.4rem; line-height: 2.24rem; }
 .families .rule { background: rgba(236, 228, 216, .5); margin: .3rem 0; }
-.families b { display: block; font-weight: 700; }
-.families small, .families .addr { display: block; font-size: 1.4rem; color: rgba(236, 228, 216, .7); }
-.families .addr { margin-top: .5rem; line-height: 1.9rem; }
+.families .mems { min-height: calc(var(--fam-rows, 2) * 2.24rem); white-space: nowrap; }
+.families b { font-weight: 700; }
+.families small, .families .addr { font-size: 1.4rem; color: rgba(236, 228, 216, .7); }
+.families .addr { display: block; margin-top: .5rem; padding: 0 1rem; line-height: 1.9rem; }
 .announce { margin-top: 2.7rem; }
 .names.light { position: relative; height: 20.6rem; margin-top: 2.3rem; color: var(--cream); }
 .names.light span { position: absolute; left: 0; width: 100%; }
@@ -91,7 +93,8 @@ button { font: inherit; }
 .when .year { margin-top: 1.7rem; }
 .when .lunar { margin-top: .9rem; font-size: 1.4rem; line-height: 2.2rem; font-style: italic; text-transform: none; }
 
-.countdown { display: grid; grid-template-columns: repeat(4, 7.7rem); justify-content: center; margin-top: 1.9rem; }
+.countdown-lead { margin-top: 2.6rem; font-style: italic; font-size: 1.6rem; line-height: 2.4rem; }
+.countdown { display: grid; grid-template-columns: repeat(4, 7.7rem); justify-content: center; margin-top: .3rem; }
 .countdown div { height: 7rem; padding-top: .9rem; }
 .countdown span { display: block; font-size: 1.6rem; line-height: 2.4rem; }
 .countdown small { display: block; font-size: 1.48rem; line-height: 2.2rem; }
@@ -113,17 +116,19 @@ button { font: inherit; }
 
 /* ---------- RSVP ---------- */
 .rsvp { position: relative; padding: 10rem 2.8rem 0; text-align: center; font-family: var(--sans); }
-.arch.a3 { position: absolute; top: -9rem; opacity: .3; -webkit-mask-image: linear-gradient(transparent, #000 25%); mask-image: linear-gradient(transparent, #000 25%); }
-.rsvp-eyebrow { position: relative; font-size: 1.2rem; line-height: 1.8rem; letter-spacing: .144rem; color: #999; }
+.arch.a3 { position: absolute; top: -9rem; left: -4.23rem; width: 52.36rem; opacity: .16; -webkit-mask-image: linear-gradient(transparent, #000 25%); mask-image: linear-gradient(transparent, #000 25%); }
 .rsvp-title { position: relative; margin-top: .4rem; font-size: 1.84rem; line-height: 2.8rem; font-weight: 600; color: #18181b; }
 .rsvp-text { position: relative; margin-top: 1.2rem; font-size: 1.36rem; line-height: 2.05rem; color: #666; }
 .rsvp-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .8rem; height: 3.6rem; padding: 0 1.5rem; margin-top: 1.1rem; border: 0; border-radius: .8rem; background: rgb(112, 15, 45); color: #fff; font-family: var(--sans); font-size: 1.3rem; font-weight: 500; cursor: pointer; }
 .rsvp-btn svg { width: 1.6rem; height: 1.6rem; }
 
-/* ---------- Mừng cưới ---------- */
-.gift-sec { padding-top: 15.3rem; text-align: center; }
-.heart-btn { display: block; width: 20.1rem; margin: 0 auto; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.heart { width: 100%; display: block; }
+/* ---------- Album ảnh ---------- */
+.gallery-sec { position: relative; z-index: 1; padding: 9rem 1.6rem 0; text-align: center; }
+.gallery-title { font-size: 2.9rem; line-height: 4.2rem; letter-spacing: .16rem; }
+.gallery-rule { display: block; width: 7rem; height: 1px; margin: 1.6rem auto 1.4rem; background: var(--wine); opacity: .55; }
+.gallery-sub { font-family: var(--save); font-style: italic; font-size: 1.85rem; line-height: 2.6rem; padding: 0 1rem; }
+.gallery { columns: 2; column-gap: 1rem; margin-top: 3.2rem; }
+.gallery img { width: 100%; height: auto; margin-bottom: 1rem; break-inside: avoid; }
 
 /* ---------- Cảm ơn ---------- */
 .thanks { position: relative; height: 30rem; margin-top: 8.4rem; }
@@ -146,15 +151,8 @@ button { font: inherit; }
 .form input:focus, .form select:focus { border-color: var(--wine); }
 .form .rsvp-btn { justify-self: center; height: 38px; padding: 0 18px; font-size: 14px; border-radius: 8px; margin-top: 2px; }
 .form-msg { text-align: center; font-style: italic; color: var(--wine); min-height: 1em; }
-.gifts { display: grid; gap: 12px; }
-.gift { padding: 16px 12px; border-radius: 16px; background: var(--wine-2); color: var(--cream); text-align: center; }
-.gift h4 { font-weight: 400; font-size: 12px; letter-spacing: 2px; opacity: .75; }
-.gift .name { font-size: 18px; font-weight: 700; }
-.gift img { width: 150px; margin: 10px auto; border-radius: 8px; background: #fff; }
-.gift .acc { font-family: var(--sans); font-size: 13px; margin: 4px 0 10px; }
-.gift button { border: 0; border-radius: 999px; padding: 6px 18px; background: var(--cream); color: var(--wine); font-size: 14px; cursor: pointer; }
 
-/* ---------- Nhạc, toast ---------- */
+/* ---------- Nhạc ---------- */
 .music-btn { position: fixed; top: 14px; right: max(14px, calc(50% - 240px + 14px)); z-index: 20; display: flex; align-items: center; justify-content: center; gap: 2px; width: 34px; height: 22px; border: 0; border-radius: 999px; background: rgba(60, 60, 60, .55); cursor: pointer; }
 .music-btn i { width: 2px; height: 3px; border-radius: 1px; background: #fff; }
 .music-btn.playing i { animation: soundBar 1.4s ease-in-out infinite; }
@@ -162,30 +160,27 @@ button { font: inherit; }
 .music-btn.playing i:nth-child(3) { animation-duration: 1.8s; animation-delay: .1s; }
 .music-btn.playing i:nth-child(4) { animation-duration: 1.5s; animation-delay: .3s; }
 @keyframes soundBar { 0%, 100% { height: 3px; } 50% { height: 11px; } }
-.toast { position: fixed; top: 20px; left: 50%; transform: translate(-50%, -80px); background: var(--wine-2); color: #fff; font-family: var(--sans); font-size: 13px; padding: 10px 18px; border-radius: 999px; transition: .3s; z-index: 90; }
-.toast.show { transform: translate(-50%, 0); }
 
 /* ---------- Màn mở đầu ---------- */
 body.locked { overflow: hidden; }
-.intro { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: 12vh; background: #fff; cursor: pointer; text-align: center; transition: opacity .9s ease .7s, visibility 0s 1.6s; -webkit-tap-highlight-color: transparent; }
-.intro-lead { font-family: var(--intro-serif); font-size: 1.75rem; letter-spacing: .017em; color: var(--wine); animation: fade 1.2s both; }
-.intro-names { font-family: var(--intro-names); white-space: nowrap; font-size: 2.62rem; line-height: 1.39; letter-spacing: .011em; color: var(--wine); margin: .2rem 0 .6rem; animation: fade 1.2s .3s both; }
-.intro-env { position: relative; width: 30.8rem; height: 22rem; animation: fade 1.2s .6s both; transition: transform .9s ease .5s; }
-.ie-body { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 1.2rem 1.8rem rgba(50, 10, 10, .3)); }
-.ie-flap { position: absolute; left: 0; top: 0; width: 100%; height: 57%; transform-origin: top; transition: transform .7s ease; filter: drop-shadow(0 .3rem .4rem rgba(0, 0, 0, .35)); }
-.ie-seal { position: absolute; left: 50%; top: 55%; width: 17%; transform: translate(-50%, -50%); filter: drop-shadow(0 .2rem .3rem rgba(0, 0, 0, .4)); transition: opacity .3s; animation: pulse 1.8s ease-in-out 1.8s infinite; }
-@keyframes pulse { 50% { scale: 1.12; } }
-.ie-flowers { position: absolute; width: 40%; bottom: -16%; pointer-events: none; }
-.ie-flowers.l { left: -13%; transform: rotate(-12deg); }
-.ie-flowers.r { right: -15%; width: 46%; transform: scaleX(-1) rotate(-8deg); }
-.intro-tap { font-family: var(--intro-serif); margin-top: 2.6rem; font-size: 1.4rem; letter-spacing: .05rem; color: var(--wine); animation: blink 1.8s ease-in-out 1.5s infinite both; }
-@keyframes blink { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+/* Bìa kín toàn màn hình: nắp ren chữ V, con dấu bầu dục, chữ hiện lần lượt */
+.intro { position: fixed; inset: 0; z-index: 100; background: #431117 var(--grain); cursor: pointer; text-align: center; color: #f1e6d6; transition: opacity 1.2s ease, visibility 0s 1.2s; -webkit-tap-highlight-color: transparent; }
+.intro::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 40%, rgba(20, 5, 10, .45)); pointer-events: none; }
+.cover { position: relative; width: 41.2rem; height: 100%; margin: 0 auto; overflow: hidden; }
+.cover > * { position: absolute; left: 0; width: 100%; }
+.cv-flap { top: calc(63% - 16.4rem); height: 16.5rem; max-width: none; filter: drop-shadow(0 .9rem 1rem rgba(15, 3, 8, .55)); }
+.cv-kicker { top: 25%; font-size: 1.3rem; letter-spacing: .3rem; text-transform: uppercase; animation: fade 1.2s .3s both; }
+.cv-guest { top: calc(25% + 5.4rem); font-family: var(--intro-names); font-size: 2.7rem; line-height: 1.4; white-space: nowrap; animation: fade 1.2s .8s both; }
+.cv-date { top: calc(63% - 12.6rem); font-size: 1.75rem; letter-spacing: .16rem; animation: fade 1.2s 1.3s both; }
+.cv-seal { left: 50%; top: calc(65% - 7.1rem); width: 11.5rem; margin-left: -5.75rem; filter: drop-shadow(0 .6rem .8rem rgba(10, 2, 6, .55)); transition: filter .6s ease, scale .6s ease; }
+.cv-tap { top: calc(65% + 8.6rem); font-size: 1.15rem; letter-spacing: .26rem; text-transform: uppercase; animation: blink 1.8s ease-in-out 1.9s infinite both; }
+.cv-names { top: calc(65% + 12.4rem); font-family: var(--intro-names); font-size: 2.9rem; line-height: 1.4; white-space: nowrap; animation: fade 1.2s 1.5s both; }
+@keyframes blink { 0%, 100% { opacity: .4; } 50% { opacity: 1; } }
 @keyframes fade { from { opacity: 0; } }
+/* Mở thiệp: dấu sáp tối lại, chữ đổi thành "Đang mở...", rồi cả bìa mờ dần lộ thiệp */
+.intro.opening .cv-seal { filter: brightness(.62) drop-shadow(0 .3rem .4rem rgba(10, 2, 6, .5)); scale: .97; }
+.intro.opening .cv-tap { animation: none; opacity: .55; }
 .intro.open { opacity: 0; visibility: hidden; pointer-events: none; }
-.intro.open .ie-flap { transform: perspective(600px) rotateX(180deg); }
-.intro.open .ie-seal { opacity: 0; animation: none; }
-.intro.open .intro-env { transform: scale(1.25) translateY(6%); }
-.intro.open .intro-tap { animation: none; opacity: 0; }
 
 /* ---------- Hiệu ứng ---------- */
 /* Xuất hiện khi cuộn tới: dùng translate/scale riêng để không đè lên transform sẵn có */
@@ -196,23 +191,18 @@ body.locked { overflow: hidden; }
 .anim.right { translate: 4.4rem 0; }
 .anim.zoom { scale: .86; }
 .anim.in { opacity: 1; translate: none; scale: none; }
-.arch.anim.in { opacity: .34; }
-.arch.a3.anim.in { opacity: .3; }
+.arch.anim.in { opacity: .24; }
+.arch.a3.anim.in { opacity: .16; }
 
 /* Chuyển động lặp (thông số theo mẫu) */
 @keyframes floatY { 50% { translate: 0 -.8rem; } }
 @keyframes bounceY { 50% { translate: 0 -1.2rem; } }
 @keyframes sway { 0%, 100% { rotate: -3deg; } 50% { rotate: 3deg; } }
-@keyframes wobble { 0%, 100% { rotate: 0deg; } 15% { rotate: -5deg; } 30% { rotate: 4deg; } 45% { rotate: -3deg; } 60% { rotate: 2deg; } 75% { rotate: -1deg; } }
 .env-photo.in { animation: floatY 3.1s 1.2s ease-in-out infinite; }
 .env-flowers.in { animation: bounceY 4.7s 1.2s ease-in-out infinite; }
 .panel-flowers.in { animation: sway 5s 1.2s ease-in-out infinite; }
-.heart-btn.in { animation: wobble 4s 2.4s ease-in-out infinite; }
-.scribble { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.6s ease .3s; }
-.heart-btn.in .scribble { stroke-dashoffset: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .anim { opacity: 1; translate: none; scale: none; transition: none; }
-  .scribble { stroke-dashoffset: 0; transition: none; }
-  .env-photo, .env-flowers, .heart-btn, .calendar .on, .ie-seal, .intro-tap, .panel-flowers, .music-btn i { animation: none !important; }
+  .env-photo, .env-flowers, .calendar .on, .cv-tap, .panel-flowers, .music-btn i { animation: none !important; }
 }

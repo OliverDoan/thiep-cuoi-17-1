@@ -51,13 +51,24 @@ window.WEDDING = {
   ],
 
   // Ảnh: bỏ ảnh của bạn vào assets/images rồi sửa đường dẫn ở đây
-  heroImage: "assets/images/photos/ABC05063.jpg",   // ảnh trong phong bì ở đầu thiệp
+  heroImage: "assets/images/photos/ABC05471.jpg",   // ảnh trong phong bì ở đầu thiệp
+  heroZoom: 1,                                       // phóng ảnh trong phong bì (1 = vừa khung) để mặt nằm cao hơn nắp phong bì
+  heroPosition: "33% 50%",                           // phần ảnh được giữ lại khi cắt vừa khung dọc (ngang dọc; 50% 50% = chính giữa)
   featureImage: "assets/images/photos/ABC05482.jpg", // ảnh lớn giữa 2 khung thông tin
   thanksImage: "assets/images/photos/ABC05216.jpg",  // ảnh nền phần "Thank you" cuối thiệp
-  // TODO: điền số tài khoản thật (và ảnh QR nếu có, ví dụ "assets/images/qr-chure.png")
-  gifts: [
-    { role: "CHÚ RỂ", name: "Đoàn Viết Thuận", bank: "Ngân hàng", account: "Số tài khoản", qr: "" },
-    { role: "CÔ DÂU", name: "Lê Thị Phượng", bank: "Ngân hàng", account: "Số tài khoản", qr: "" },
+
+  // Album "Khoảnh khắc ngọt ngào" dưới phần xác nhận tham dự: xếp 2 cột, nửa đầu danh sách nằm cột trái.
+  // w, h là kích thước ảnh (để trang giữ chỗ trước khi ảnh tải xong). Để mảng rỗng [] nếu muốn ẩn cả mục.
+  galleryNote: "Flex nhẹ những chiếc ảnh cưới của tụi mình nè",
+  gallery: [
+    { src: "assets/images/photos/ABC04848.jpg", w: 1066, h: 1600 },
+    { src: "assets/images/photos/ABC05372.jpg", w: 1600, h: 1066 },
+    { src: "assets/images/photos/ABC05008.jpg", w: 1066, h: 1600 },
+    { src: "assets/images/photos/ABC05032.jpg", w: 1066, h: 1600 },
+    { src: "assets/images/photos/ABC05063.jpg", w: 1066, h: 1600 },
+    { src: "assets/images/photos/ABC05367.jpg", w: 1066, h: 1600 },
+    { src: "assets/images/photos/ABC04930.jpg", w: 1600, h: 1066 },
+    { src: "assets/images/photos/ABC05377.jpg", w: 1066, h: 1600 },
   ],
 
   // Nhạc nền: bỏ file mp3 vào assets/music/ (để trống "" nếu không dùng)
