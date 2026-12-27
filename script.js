@@ -85,11 +85,6 @@
     Array.from({ length: total }, (_, i) => `<span${i + 1 === day ? ' class="on"' : ""}>${i + 1}</span>`).join("");
 
   const inv = W.invitation;
-  const stamp = (t) => t.toISOString().replace(/[-:]|\.\d{3}/g, "");
-  $("addCal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
-    `&text=${encodeURIComponent(`Đám cưới ${W.groom} & ${W.bride}`)}` +
-    `&dates=${stamp(d)}/${stamp(new Date(d.getTime() + 3 * 3600e3))}` +
-    `&location=${encodeURIComponent(`${inv.place}, ${inv.address}`)}`;
 
   $("invPlace").textContent = inv.place;
   $("invAddress").textContent = inv.address;
@@ -147,7 +142,7 @@
   mark(".env-flowers, .panel-flowers", "zoom", 0.15);
   mark(".hero .names > *, .invite", "up", 0.2);
   mark(".panel, .feature, .calendar, .map", "zoom", 0);
-  mark(".panel .title, .panel .caps, .panel .names > *, .when > *, #addCal", "up");
+  mark(".panel .title, .panel .caps, .panel .names > *, .when > *", "up");
   mark(".countdown-title, .countdown > div", "up");
   mark(".families > div:first-child", "left");
   mark(".families > div:last-child", "right");
