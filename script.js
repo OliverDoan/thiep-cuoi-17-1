@@ -88,7 +88,10 @@
 
   $("invPlace").textContent = inv.place;
   $("invAddress").textContent = inv.address;
-  $("mapFrame").src = `https://maps.google.com/maps?q=${encodeURIComponent(inv.mapQuery || `${inv.place.replace(/\s*\(.*\)/, "")}, ${inv.address}`)}&z=16&output=embed`;
+  const mapQuery = encodeURIComponent(inv.mapQuery || `${inv.place.replace(/\s*\(.*\)/, "")}, ${inv.address}`);
+  $("mapFrame").src = `https://maps.google.com/maps?q=${mapQuery}&z=16&output=embed`;
+  // Chạm vào bản đồ thì mở Google Maps: dùng link trong config nếu là https, không thì tự tạo link tìm kiếm
+  $("mapLink").href = /^https:\/\//.test(inv.map || "") ? inv.map : `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
 
   // Đếm ngược
   const tick = () => {
