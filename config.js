@@ -54,20 +54,25 @@ window.WEDDING = {
   heroImage: "assets/images/photos/ABC05471.jpg",   // ảnh trong phong bì ở đầu thiệp
   heroZoom: 1,                                       // phóng ảnh trong phong bì (1 = vừa khung) để mặt nằm cao hơn nắp phong bì
   heroPosition: "33% 50%",                           // phần ảnh được giữ lại khi cắt vừa khung dọc (ngang dọc; 50% 50% = chính giữa)
-  featureImage: "assets/images/photos/ABC05482.jpg", // ảnh lớn giữa 2 khung thông tin
+  // Ảnh lớn giữa 2 khung thông tin: các ảnh hiện thay phiên nhau (để 1 ảnh nếu muốn đứng yên)
+  featureImages: [
+    "assets/images/photos/ABC05482.jpg",
+    "assets/images/photos/ABC05063.jpg",
+  ],
+  featureSeconds: 4,                                 // mỗi ảnh hiện bao nhiêu giây trước khi đổi
   thanksImage: "assets/images/photos/ABC05216.jpg",  // ảnh nền phần "Thank you" cuối thiệp
 
-  // Album "Khoảnh khắc ngọt ngào" dưới phần xác nhận tham dự: xếp 2 cột, nửa đầu danh sách nằm cột trái.
+  // Album "Khoảnh khắc ngọt ngào" dưới phần xác nhận tham dự: xếp 2 cột theo thứ tự từ trái sang phải; ảnh ngang (w > h) nằm trọn cả hàng.
   // w, h là kích thước ảnh (để trang giữ chỗ trước khi ảnh tải xong). Để mảng rỗng [] nếu muốn ẩn cả mục.
-  galleryNote: "Flex nhẹ những chiếc ảnh cưới của tụi mình nè",
+  galleryNote: "",
   gallery: [
     { src: "assets/images/photos/ABC04848.jpg", w: 1066, h: 1600 },
-    { src: "assets/images/photos/ABC05372.jpg", w: 1600, h: 1066 },
-    { src: "assets/images/photos/ABC05008.jpg", w: 1066, h: 1600 },
-    { src: "assets/images/photos/ABC05032.jpg", w: 1066, h: 1600 },
     { src: "assets/images/photos/ABC05063.jpg", w: 1066, h: 1600 },
+    { src: "assets/images/photos/ABC05372.jpg", w: 1600, h: 1066 },
     { src: "assets/images/photos/ABC05367.jpg", w: 1066, h: 1600 },
+    { src: "assets/images/photos/ABC05008.jpg", w: 1066, h: 1600 },
     { src: "assets/images/photos/ABC04930.jpg", w: 1600, h: 1066 },
+    { src: "assets/images/photos/ABC05032.jpg", w: 1066, h: 1600 },
     { src: "assets/images/photos/ABC05377.jpg", w: 1066, h: 1600 },
   ],
 

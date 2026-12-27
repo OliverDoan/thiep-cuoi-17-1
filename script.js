@@ -18,7 +18,24 @@
   $("heroImg").src = W.heroImage;
   $("heroImg").style.setProperty("--hero-zoom", Number(W.heroZoom) > 0 ? Number(W.heroZoom) : 1);
   if (W.heroPosition) $("heroImg").style.setProperty("--hero-pos", W.heroPosition);
-  $("featureImg").src = W.featureImage || W.heroImage;
+  // Ảnh lớn: xếp chồng các ảnh, đổi lớp "on" theo chu kỳ để ảnh mờ dần sang nhau
+  const featureSrcs = (Array.isArray(W.featureImages) ? W.featureImages : [W.featureImage]).filter(Boolean);
+  const featureImgs = (featureSrcs.length ? featureSrcs : [W.heroImage]).map((src, i) => {
+    const img = new Image();
+    img.alt = "Ảnh cưới"; img.loading = "lazy"; img.src = src;
+    if (i === 0) img.className = "on";
+    return img;
+  });
+  $("feature").append(...featureImgs);
+  if (featureImgs.length > 1) {
+    const hold = (Number(W.featureSeconds) > 0 ? Number(W.featureSeconds) : 4) * 1000;
+    let shown = 0;
+    setInterval(() => {
+      featureImgs[shown].classList.remove("on");
+      shown = (shown + 1) % featureImgs.length;
+      featureImgs[shown].classList.add("on");
+    }, hold);
+  }
   $("thanksImg").src = W.thanksImage || W.heroImage;
 
   // Album ảnh
@@ -28,7 +45,7 @@
     $("gallery").append(...photos.map((ph) => {
       const img = new Image();
       img.loading = "lazy"; img.alt = "Ảnh cưới";
-      if (ph.w && ph.h) { img.width = ph.w; img.height = ph.h; }
+      if (ph.w && ph.h) { img.width = ph.w; img.height = ph.h; if (ph.w > ph.h) img.className = "wide"; }
       img.src = ph.src;
       return img;
     }));
@@ -41,7 +58,6 @@
   // Bìa: ngày cưới dạng 17.01.2027 và tên khách mời (nếu link có ?to=...)
   $("coverDate").textContent = [day, month, year].map((n) => String(n).padStart(2, "0")).join(".");
   if (to) $("coverGuest").textContent = to; else $("coverGuest").remove();
-  $("footNames").textContent = `${W.groom} & ${W.bride}`;
 
   // Hai bên gia đình: chức danh đứng cùng hàng với tên
   const fam = (f) => {
@@ -99,14 +115,18 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModals(); });
 
   // Gửi xác nhận tham dự (lưu Google Sheets nếu có formEndpoint)
+  // Không tham dự thì ẩn phần chọn số người (nhóm bị tắt cũng không gửi kèm biểu mẫu)
+  const syncGuests = () => { $("guestsField").disabled = !$("rsvpForm").elements.attend[0].checked; };
+  $("rsvpForm").addEventListener("change", syncGuests);
   $("rsvpForm").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const data = Object.fromEntries(new FormData(e.target));
+    const data = { guests: "0 người", ...Object.fromEntries(new FormData(e.target)) };
     if (W.formEndpoint) {
       try { await fetch(W.formEndpoint, { method: "POST", mode: "no-cors", body: JSON.stringify({ type: "rsvp", ...data, at: new Date().toISOString() }) }); } catch (_) {}
     }
     $("rsvpMsg").textContent = `Cảm ơn ${data.name}! Tụi mình đã nhận được xác nhận của bạn.`;
     e.target.reset();
+    syncGuests();
   });
 
   // Nhạc nền: bật khi khách chạm mở thiệp
@@ -122,12 +142,13 @@
     el.style.setProperty("--d", `${(i % 6) * step}s`);
   });
   mark(".save", "down", 0);
-  mark(".arch, .thanks, .signoff, .env-back, .env-front", "fade", 0);
+  mark(".arch, .thanks, .env-back, .env-front", "fade", 0);
   mark(".env-photo", "up", 0.12);
   mark(".env-flowers, .panel-flowers", "zoom", 0.15);
   mark(".hero .names > *, .invite", "up", 0.2);
   mark(".panel, .feature, .calendar, .map", "zoom", 0);
-  mark(".panel .title, .panel .caps, .panel .names > *, .when > *, .countdown-lead, .countdown > div, #addCal", "up");
+  mark(".panel .title, .panel .caps, .panel .names > *, .when > *, #addCal", "up");
+  mark(".countdown-title, .countdown > div", "up");
   mark(".families > div:first-child", "left");
   mark(".families > div:last-child", "right");
   mark(".venue-sec > .title, .address, .rsvp > :not(.arch), .gallery-sec > :not(.gallery), .thanks-text > *", "up");

@@ -11,19 +11,26 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=12" />
 </head>
 <body class="locked">
   <!-- MÀN MỞ ĐẦU: chạm phong bì để mở thiệp -->
   <div class="intro" id="intro" role="button" tabindex="0" aria-label="Chạm để mở thiệp">
     <div class="cover">
-      <img class="cv-flap" src="assets/images/cover-flap.webp" alt="" />
-      <p class="cv-kicker">Trân trọng kính mời</p>
-      <p class="cv-guest" id="coverGuest"></p>
-      <p class="cv-date" id="coverDate"></p>
-      <img class="cv-seal" src="assets/images/cover-seal.webp" alt="" />
-      <p class="cv-tap" id="coverTap">Chạm để mở</p>
+      <p class="cv-kicker">Wedding Invitation</p>
+      <p class="cv-title">Thiệp mời cưới</p>
       <p class="cv-names" id="introNames"></p>
+      <p class="cv-date" id="coverDate"></p>
+      <div class="cv-stage">
+        <div class="cv-env">
+          <img class="cv-flap" src="assets/images/cover-flap.webp" alt="" />
+          <img class="cv-seal" src="assets/images/cover-seal.webp" alt="" />
+        </div>
+        <img class="cv-flower left" src="assets/images/intro-flower-left.webp" alt="" />
+        <img class="cv-flower right" src="assets/images/intro-flower-right.webp" alt="" />
+      </div>
+      <p class="cv-guest" id="coverGuest"></p>
+      <p class="cv-tap" id="coverTap">Chạm để mở thiệp</p>
     </div>
   </div>
 
@@ -63,20 +70,16 @@
 
 
     <!-- ẢNH -->
-    <figure class="feature"><img id="featureImg" alt="Ảnh cưới" loading="lazy" /></figure>
+    <section class="feature-sec">
+      <img class="arch a4" src="assets/images/building.webp" alt="" />
+      <figure class="feature" id="feature"></figure>
+    </section>
 
     <!-- THÔNG TIN TIỆC CƯỚI -->
     <section class="panel p2">
       <img class="panel-flowers left" src="assets/images/bouquet.webp" alt="" />
       <h2 class="title">Thông tin tiệc cưới</h2>
       <div class="when" id="party"></div>
-      <p class="countdown-lead">Đếm ngược khoảnh khắc chung đôi</p>
-      <div class="countdown">
-        <div><span id="cdD">0</span><small>ngày</small></div>
-        <div><span id="cdH">0</span><small>giờ</small></div>
-        <div><span id="cdM">0</span><small>phút</small></div>
-        <div><span id="cdS">0</span><small>giây</small></div>
-      </div>
       <div class="calendar" id="calendar"></div>
       <a class="btn-cream" id="addCal" target="_blank" rel="noopener">Thêm vào lịch</a>
     </section>
@@ -86,6 +89,14 @@
       <h2 class="title dark">Tiệc cưới tổ chức tại</h2>
       <p class="address"><strong id="invPlace"></strong><br /><span id="invAddress"></span></p>
       <div class="map"><iframe id="mapFrame" title="Bản đồ" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </section>
+
+    <!-- ALBUM ẢNH -->
+    <section class="gallery-sec" id="gallerySec">
+      <h2 class="title dark gallery-title">Khoảnh khắc<br />ngọt ngào</h2>
+      <i class="gallery-rule"></i>
+      <p class="gallery-sub" id="galleryNote"></p>
+      <div class="gallery" id="gallery"></div>
     </section>
 
     <!-- RSVP -->
@@ -99,12 +110,15 @@
       </button>
     </section>
 
-    <!-- ALBUM ẢNH -->
-    <section class="gallery-sec" id="gallerySec">
-      <h2 class="title dark gallery-title">Khoảnh khắc<br />ngọt ngào</h2>
-      <i class="gallery-rule"></i>
-      <p class="gallery-sub" id="galleryNote"></p>
-      <div class="gallery" id="gallery"></div>
+    <!-- ĐẾM NGƯỢC -->
+    <section class="countdown-sec">
+      <h2 class="countdown-title">Ngày Về Chung Nhà</h2>
+      <div class="countdown">
+        <div><span id="cdD">0</span><small>ngày</small></div>
+        <div><span id="cdH">0</span><small>giờ</small></div>
+        <div><span id="cdM">0</span><small>phút</small></div>
+        <div><span id="cdS">0</span><small>giây</small></div>
+      </div>
     </section>
 
     <!-- CẢM ƠN -->
@@ -112,10 +126,9 @@
       <img id="thanksImg" alt="" loading="lazy" />
       <div class="thanks-text">
         <h2>Thank you</h2>
-        <p>Cảm ơn Quý Khách đã dành tình cảm cho gia đình chúng tôi! Sự hiện diện của Quý Khách chính là món quà ý nghĩa nhất, gia đình chúng tôi vô cùng trân quý khi được cùng Quý Khách chia sẻ niềm hạnh phúc trong ngày trọng đại này.</p>
+        <p>Sự hiện diện của Quý Khách là món quà ý nghĩa nhất đối với gia đình chúng tôi. Xin chân thành cảm ơn!</p>
       </div>
     </footer>
-    <p class="signoff" id="footNames"></p>
   </main>
 
   <!-- Hộp thoại xác nhận tham dự -->
@@ -125,17 +138,18 @@
       <h3>Xác nhận tham dự</h3>
       <form class="form" id="rsvpForm">
         <label>Họ và tên<input name="name" required placeholder="Nhập tên của bạn" /></label>
-        <label>Bạn sẽ tham dự chứ?
-          <select name="attend">
-            <option>Tôi sẽ tham dự</option>
-            <option>Rất tiếc, tôi không thể đến</option>
-          </select>
-        </label>
-        <label>Số người tham dự
-          <select name="guests">
-            <option>1 người</option><option>2 người</option><option>3 người</option><option>4 người</option>
-          </select>
-        </label>
+        <fieldset class="choice">
+          <legend>Bạn sẽ tham dự chứ?</legend>
+          <label><input type="radio" name="attend" value="Tôi sẽ tham dự" checked /><span>Tôi sẽ tham dự</span></label>
+          <label><input type="radio" name="attend" value="Rất tiếc, tôi không thể đến" /><span>Rất tiếc, tôi không thể đến</span></label>
+        </fieldset>
+        <fieldset class="choice row" id="guestsField">
+          <legend>Số người tham dự</legend>
+          <label><input type="radio" name="guests" value="1 người" checked /><span>1</span></label>
+          <label><input type="radio" name="guests" value="2 người" /><span>2</span></label>
+          <label><input type="radio" name="guests" value="3 người" /><span>3</span></label>
+          <label><input type="radio" name="guests" value="4 người" /><span>4</span></label>
+        </fieldset>
         <button class="rsvp-btn" type="submit">Gửi xác nhận</button>
         <p class="form-msg" id="rsvpMsg"></p>
       </form>
