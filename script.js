@@ -130,6 +130,8 @@
   // Nhạc nền: bật khi khách chạm mở thiệp
   const audio = $("bgm"), btn = $("musicBtn");
   if (!W.music) btn.style.display = "none"; else audio.src = W.music;
+  // Chưa có file nhạc hoặc file hỏng thì ẩn nút, khỏi để khách bấm mà không nghe gì
+  audio.addEventListener("error", () => { btn.style.display = "none"; });
   const play = () => audio.play().then(() => btn.classList.add("playing")).catch(() => {});
   btn.addEventListener("click", () => { if (audio.paused) play(); else { audio.pause(); btn.classList.remove("playing"); } });
 
