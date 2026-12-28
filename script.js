@@ -4,6 +4,8 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const d = new Date(W.date);
   const pad = (n) => String(n).padStart(2, "0");
+  // Trang của từng bên (nha-trai / nha-gai) do scripts/build-pages.mjs ghi vào <html data-side>
+  const side = (W.sides || {})[document.documentElement.dataset.side || ""] || {};
 
   // Tên khách mời qua link: ?to=Anh%20Tuấn
   const to = new URLSearchParams(location.search).get("to");
@@ -52,9 +54,14 @@
   } else {
     $("gallerySec").remove();
   }
-  $("heroGroom").textContent = $("pGroom").textContent = W.groom;
-  $("heroBride").textContent = $("pBride").textContent = W.bride;
-  $("introNames").textContent = `${W.groom} & ${W.bride}`;
+  // Nhà gái: tên cô dâu đứng trước; nhà trai: tên chú rể đứng trước
+  const [first, second] = side.brideFirst ? [W.bride, W.groom] : [W.groom, W.bride];
+  $("heroGroom").textContent = $("pGroom").textContent = first;
+  $("heroBride").textContent = $("pBride").textContent = second;
+  $("introNames").textContent = `${first} & ${second}`;
+  const [role1, role2] = side.brideFirst ? [W.brideRole, W.groomRole] : [W.groomRole, W.brideRole];
+  $("pRole1").textContent = role1 || "";
+  $("pRole2").textContent = role2 || "";
   // Bìa: ngày cưới dạng 17.01.2027 và tên khách mời (nếu link có ?to=...)
   $("coverDate").textContent = [day, month, year].map((n) => String(n).padStart(2, "0")).join(".");
   if (to) $("coverGuest").textContent = to; else $("coverGuest").remove();
@@ -66,9 +73,11 @@
   };
   // Giữ chỗ theo bên có nhiều người hơn để địa chỉ hai bên bắt đầu cùng một hàng
   $("families").style.setProperty("--fam-rows", Math.max(W.families.groom.members.length, W.families.bride.members.length));
-  $("families").innerHTML = fam(W.families.groom) + `<span class="rule"></span>` + fam(W.families.bride);
+  const [famLeft, famRight] = side.brideFirst ? [W.families.bride, W.families.groom] : [W.families.groom, W.families.bride];
+  $("families").innerHTML = fam(famLeft) + `<span class="rule"></span>` + fam(famRight);
 
-  const [ceremony, party] = [W.events[0], W.events[W.events.length - 1]];
+  const ceremony = { ...W.events[0], ...(side.ceremony || {}) };
+  const party = { ...W.events[W.events.length - 1], ...(side.party || {}) };
   const when = (e) => `
     <p>Vào lúc ${esc(e.time)}</p>
     <div class="date-row"><span>${weekday}</span><b>${day}</b><span>tháng ${pad(month)}</span></div>
@@ -103,25 +112,70 @@
   };
   tick(); setInterval(tick, 1000);
 
-  // Hộp thoại
-  const closeModals = () => document.querySelectorAll(".modal.open").forEach((m) => { m.classList.remove("open"); m.setAttribute("aria-hidden", "true"); });
-  document.addEventListener("click", (e) => {
-    const opener = e.target.closest("[data-open]");
-    if (opener) { const m = $(opener.dataset.open); m.classList.add("open"); m.setAttribute("aria-hidden", "false"); return; }
-    if (e.target.closest("[data-close]") || e.target.classList.contains("modal")) closeModals();
-  });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModals(); });
-
   // Gửi xác nhận tham dự vào Google Form (cấu hình rsvpForm trong config.js)
   // Không tham dự thì ẩn phần chọn số người (nhóm bị tắt cũng không gửi kèm biểu mẫu)
-  const syncGuests = () => { $("guestsField").disabled = !$("rsvpForm").elements.attend[0].checked; };
+  const syncGuests = () => {
+    const attending = $("attendSelect").selectedIndex === 0;
+    $("guestsSelect").disabled = !attending;
+    $("guestsField").hidden = !attending;
+  };
   $("rsvpForm").addEventListener("change", syncGuests);
+
+  // Ô chọn tự dựng: danh sách mở ngay dưới ô (danh sách của hệ điều hành thì đè lên ô).
+  // <select> gốc vẫn giữ giá trị để FormData gửi đi, chỉ bị ẩn khỏi màn hình.
+  const enhanceSelect = (sel) => {
+    const wrap = document.createElement("div");
+    const btn = document.createElement("button");
+    const list = document.createElement("ul");
+    wrap.className = "dd";
+    btn.type = "button"; btn.className = "dd-btn";
+    btn.setAttribute("aria-labelledby", sel.getAttribute("aria-labelledby") || "");
+    btn.setAttribute("aria-haspopup", "listbox"); btn.setAttribute("aria-expanded", "false");
+    list.className = "dd-list"; list.setAttribute("role", "listbox"); list.hidden = true;
+    list.setAttribute("aria-labelledby", sel.getAttribute("aria-labelledby") || "");
+    const items = [...sel.options].map((opt, i) => {
+      const li = document.createElement("li");
+      li.textContent = opt.textContent; li.setAttribute("role", "option"); li.tabIndex = -1;
+      li.addEventListener("click", () => choose(i));
+      li.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(i); }
+        if (e.key === "ArrowDown") { e.preventDefault(); items[Math.min(i + 1, items.length - 1)].focus(); }
+        if (e.key === "ArrowUp") { e.preventDefault(); items[Math.max(i - 1, 0)].focus(); }
+      });
+      return li;
+    });
+    list.append(...items);
+    const render = () => {
+      btn.textContent = sel.options[sel.selectedIndex].textContent;
+      items.forEach((li, i) => li.setAttribute("aria-selected", String(i === sel.selectedIndex)));
+    };
+    const toggle = (open) => {
+      list.hidden = !open; btn.setAttribute("aria-expanded", String(open)); wrap.classList.toggle("open", open);
+      if (open) items[sel.selectedIndex].focus();
+    };
+    const choose = (i) => {
+      if (sel.selectedIndex !== i) { sel.selectedIndex = i; sel.dispatchEvent(new Event("change", { bubbles: true })); }
+      render(); toggle(false); btn.focus();
+    };
+    btn.addEventListener("click", () => toggle(list.hidden));
+    btn.addEventListener("keydown", (e) => { if (e.key === "ArrowDown") { e.preventDefault(); toggle(true); } });
+    wrap.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); toggle(false); btn.focus(); } });
+    document.addEventListener("click", (e) => { if (!wrap.contains(e.target)) toggle(false); });
+    sel.addEventListener("change", render);
+    sel.form.addEventListener("reset", () => setTimeout(render));
+    sel.classList.add("dd-native"); sel.tabIndex = -1; sel.setAttribute("aria-hidden", "true");
+    sel.after(wrap); wrap.append(btn, list);
+    render();
+  };
+  enhanceSelect($("attendSelect"));
+  enhanceSelect($("guestsSelect"));
   // Google Form không cho đọc phản hồi từ trang khác (no-cors), nên chỉ bắt được lỗi mạng, không bắt được lỗi phía Form
-  const sendToGoogleForm = (data) => {
-    const cfg = W.rsvpForm || {};
-    if (!/^https:\/\/docs\.google\.com\/forms\/.+\/formResponse$/.test(cfg.action || "")) return Promise.resolve(false);
+  // cfg: { action, <tên trường>: "entry.xxx" } trong config.js; chỉ gửi các trường có mã entry
+  const isFormReady = (cfg) => /^https:\/\/docs\.google\.com\/forms\/.+\/formResponse$/.test((cfg && cfg.action) || "");
+  const sendToGoogleForm = (cfg, data) => {
+    if (!isFormReady(cfg)) return Promise.resolve(false);
     const body = new URLSearchParams();
-    ["name", "attend", "guests"].forEach((k) => { if (cfg[k]) body.append(cfg[k], data[k]); });
+    Object.keys(data).forEach((k) => { if (k !== "action" && cfg[k]) body.append(cfg[k], data[k]); });
     return fetch(cfg.action, { method: "POST", mode: "no-cors", body }).then(() => true);
   };
   $("rsvpForm").addEventListener("submit", async (e) => {
@@ -133,13 +187,96 @@
     submit.disabled = true;
     $("rsvpMsg").textContent = "Đang gửi...";
     try {
-      await sendToGoogleForm(data);
+      await sendToGoogleForm(W.rsvpForm, data);
       $("rsvpMsg").textContent = `Cảm ơn ${data.name}! Tụi mình đã nhận được xác nhận của bạn.`;
       form.reset();
       syncGuests();
     } catch (err) {
       console.error("Gửi xác nhận tham dự thất bại", err);
       $("rsvpMsg").textContent = "Chưa gửi được, bạn kiểm tra mạng rồi bấm gửi lại giúp tụi mình nhé.";
+    } finally {
+      submit.disabled = false;
+    }
+  });
+
+  // Gửi lời chúc vào Google Form riêng (cấu hình wishForm trong config.js); chưa cấu hình thì ẩn cả mục
+  if (!isFormReady(W.wishForm)) $("wishSec").remove();
+
+  // Sổ lưu bút: đọc câu trả lời của Form lời chúc từ Google Sheet đã "Xuất bản lên web" dạng CSV
+  const parseCsv = (text) => {
+    const rows = []; let row = [], cell = "", quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (quoted) {
+        if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+        else if (c === '"') quoted = false;
+        else cell += c;
+      } else if (c === '"') quoted = true;
+      else if (c === ",") { row.push(cell); cell = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && text[i + 1] === "\n") i++;
+        row.push(cell); rows.push(row); row = []; cell = "";
+      } else cell += c;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  };
+  const wishItem = (name, message) => {
+    const li = document.createElement("li");
+    const q = document.createElement("p"); q.className = "wish-text"; q.textContent = `“${message}”`;
+    const by = document.createElement("p"); by.className = "wish-name"; by.textContent = name;
+    li.append(q, by);
+    return li;
+  };
+  // Hiện đúng 5 lời chúc, nhiều hơn thì khung có thanh cuộn
+  const fitWishList = () => {
+    const list = $("wishList"), items = list.children;
+    if (items.length <= 5) { list.style.maxHeight = ""; return; }
+    const gap = parseFloat(getComputedStyle(list).rowGap) || 0;
+    const h = [...items].slice(0, 5).reduce((sum, li) => sum + li.offsetHeight, 0) + gap * 4.5;
+    list.style.maxHeight = `${Math.round(h)}px`;
+  };
+  const showWish = (name, message, atTop = false) => {
+    const list = $("wishList");
+    if (atTop) list.prepend(wishItem(name, message)); else list.append(wishItem(name, message));
+    list.hidden = false;
+    fitWishList();
+  };
+  const loadWishes = async () => {
+    const url = W.wishSheetCsv || "";
+    if (!$("wishSec") || !/^https:\/\/docs\.google\.com\/spreadsheets\/.+output=csv/.test(url)) return;
+    try {
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      // Cột của Sheet câu trả lời: Dấu thời gian, Họ và tên, Lời chúc. Mới nhất lên đầu.
+      parseCsv(await res.text()).slice(1)
+        .map((r) => [String(r[1] || "").trim().slice(0, 100), String(r[2] || "").trim().slice(0, 1000)])
+        .filter(([name, message]) => name && message)
+        .reverse()
+        .forEach(([name, message]) => showWish(name, message));
+    } catch (err) {
+      console.error("Không tải được sổ lưu bút", err);
+    }
+  };
+  loadWishes();
+  $("wishForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const form = e.target, submit = form.querySelector("[type=submit]");
+    const raw = Object.fromEntries(new FormData(form));
+    const data = { name: String(raw.name || "").trim().slice(0, 100), message: String(raw.message || "").trim().slice(0, 1000) };
+    if (!data.name || !data.message) { $("wishMsg").textContent = "Bạn nhập giúp tụi mình tên và lời chúc nhé."; return; }
+    submit.disabled = true;
+    $("wishMsg").textContent = "Đang gửi...";
+    try {
+      await sendToGoogleForm(W.wishForm, data);
+      $("wishMsg").textContent = `Cảm ơn ${data.name} đã gửi lời chúc tới tụi mình!`;
+      // Sheet xuất bản cập nhật chậm vài phút, nên hiện ngay lời chúc vừa gửi ở đầu danh sách
+      showWish(data.name, data.message, true);
+      $("wishList").scrollTop = 0;
+      form.reset();
+    } catch (err) {
+      console.error("Gửi lời chúc thất bại", err);
+      $("wishMsg").textContent = "Chưa gửi được, bạn kiểm tra mạng rồi bấm gửi lại giúp tụi mình nhé.";
     } finally {
       submit.disabled = false;
     }

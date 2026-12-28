@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<!-- TỰ SINH từ index.html bởi scripts/build-pages.mjs, đừng sửa tay -->
+<html lang="vi" data-side="nha-gai">
+<head>
+  <meta charset="UTF-8" />
+  <base href="/" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiệp cưới Viết Thuận &amp; Thị Phượng</title>
+  <meta name="description" content="Trân trọng kính mời bạn đến dự lễ cưới của chúng mình · Chủ Nhật, 17.01.2027" />
+  <meta name="theme-color" content="#511419" />
+  <!-- Ảnh và chữ hiện khi dán link vào Zalo, Messenger, Facebook... (trình thu thập không chạy JS nên phải ghi sẵn, dùng đường dẫn đầy đủ) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:site_name" content="Thiệp cưới Viết Thuận &amp; Thị Phượng" />
+  <meta property="og:url" content="https://thuan-phuong.id.vn/nha-gai/" />
+  <meta property="og:title" content="Thiệp cưới Viết Thuận &amp; Thị Phượng" />
+  <meta property="og:description" content="Trân trọng kính mời bạn đến dự lễ cưới của chúng mình · Chủ Nhật, 17.01.2027" />
+  <meta property="og:image" content="https://thuan-phuong.id.vn/assets/images/og-cover.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Ảnh cưới Viết Thuận và Thị Phượng" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Thiệp cưới Viết Thuận &amp; Thị Phượng" />
+  <meta name="twitter:description" content="Trân trọng kính mời bạn đến dự lễ cưới của chúng mình · Chủ Nhật, 17.01.2027" />
+  <meta name="twitter:image" content="https://thuan-phuong.id.vn/assets/images/og-cover.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=22" />
+</head>
+<body class="locked">
+  <!-- MÀN MỞ ĐẦU: chạm phong bì để mở thiệp -->
+  <div class="intro" id="intro" role="button" tabindex="0" aria-label="Chạm để mở thiệp">
+    <div class="cover">
+      <p class="cv-kicker">Wedding Invitation</p>
+      <p class="cv-title">Thiệp mời cưới</p>
+      <p class="cv-names" id="introNames"></p>
+      <p class="cv-date" id="coverDate"></p>
+      <div class="cv-stage">
+        <div class="cv-env">
+          <img class="cv-flap" src="assets/images/cover-flap.webp" alt="" />
+          <img class="cv-seal" src="assets/images/cover-seal.webp" alt="" />
+        </div>
+        <img class="cv-flower left" src="assets/images/intro-flower-left.webp" alt="" />
+        <img class="cv-flower right" src="assets/images/intro-flower-right.webp" alt="" />
+      </div>
+      <p class="cv-guest" id="coverGuest"></p>
+      <p class="cv-tap" id="coverTap">Chạm để mở thiệp</p>
+    </div>
+  </div>
+
+  <main class="card" id="app">
+
+    <!-- BÌA -->
+    <section class="hero">
+      <img class="arch a1" src="assets/images/building.webp" alt="" />
+      <img class="arch a2" src="assets/images/building.webp" alt="" />
+      <p class="save">Save the date</p>
+      <img class="env-back" src="assets/images/envelope-back.webp" alt="" />
+      <img class="env-flowers" src="assets/images/bouquet.webp" alt="" />
+      <figure class="env-photo"><img id="heroImg" alt="Ảnh cưới" /></figure>
+      <img class="env-front" src="assets/images/envelope-front.webp" alt="" />
+      <h1 class="names">
+        <span class="n1" id="heroGroom"></span>
+        <span class="amp">&amp;</span>
+        <span class="n2" id="heroBride"></span>
+      </h1>
+      <p class="invite" id="invite" hidden>Trân trọng kính mời <strong id="guestName"></strong></p>
+    </section>
+
+    <!-- THÔNG TIN LỄ CƯỚI -->
+    <section class="panel p1">
+      <img class="panel-flowers right" src="assets/images/bouquet.webp" alt="" />
+      <h2 class="title">Thông tin lễ cưới</h2>
+      <div class="families" id="families"></div>
+      <p class="caps announce">TRÂN TRỌNG BÁO TIN LỄ THÀNH HÔN<br />CỦA CON CHÚNG TÔI</p>
+      <div class="names light">
+        <span class="role" id="pRole1"></span>
+        <span class="n1" id="pGroom"></span>
+        <span class="amp">&amp;</span>
+        <span class="role" id="pRole2"></span>
+        <span class="n2" id="pBride"></span>
+      </div>
+      <p class="caps" id="ceremonyLead"></p>
+      <div class="when" id="ceremony"></div>
+    </section>
+
+
+    <!-- ẢNH -->
+    <section class="feature-sec">
+      <img class="arch a4" src="assets/images/building.webp" alt="" />
+      <figure class="feature" id="feature"></figure>
+    </section>
+
+    <!-- THÔNG TIN TIỆC CƯỚI -->
+    <section class="panel p2">
+      <img class="panel-flowers left" src="assets/images/bouquet.webp" alt="" />
+      <h2 class="title">Thông tin tiệc cưới</h2>
+      <div class="when" id="party"></div>
+      <div class="calendar" id="calendar"></div>
+    </section>
+
+    <!-- ĐỊA ĐIỂM -->
+    <section class="venue-sec">
+      <h2 class="title dark">Tiệc cưới tổ chức tại</h2>
+      <p class="address"><strong id="invPlace"></strong><br /><span id="invAddress"></span></p>
+      <div class="map"><iframe id="mapFrame" title="Bản đồ" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1"></iframe>
+        <a class="map-link" id="mapLink" target="_blank" rel="noopener" aria-label="Mở Google Maps để xem đường đi"><span>Mở Google Maps</span></a>
+      </div>
+    </section>
+
+    <!-- ALBUM ẢNH -->
+    <section class="gallery-sec" id="gallerySec">
+      <h2 class="title dark gallery-title">Khoảnh khắc<br />ngọt ngào</h2>
+      <i class="gallery-rule"></i>
+      <p class="gallery-sub" id="galleryNote"></p>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <!-- RSVP -->
+    <section class="rsvp">
+      <h2 class="rsvp-title">Xác nhận tham dự</h2>
+      <p class="rsvp-text">Hãy xác nhận sự có mặt của Quý Khách để gia đình chúng tôi chuẩn bị đón tiếp một cách chu đáo nhất. Trân trọng!</p>
+      <div class="form-card">
+        <form class="form" id="rsvpForm">
+          <label>Họ và tên<input name="name" required maxlength="100" autocomplete="name" placeholder="Nhập tên của bạn" /></label>
+          <div class="field">
+            <span class="field-label" id="attendLabel">Bạn sẽ tham dự chứ?</span>
+            <select name="attend" id="attendSelect" aria-labelledby="attendLabel">
+              <option value="Tôi sẽ tham dự">Tôi sẽ tham dự</option>
+              <option value="Rất tiếc, tôi không thể đến">Rất tiếc, tôi không thể đến</option>
+            </select>
+          </div>
+          <div class="field" id="guestsField">
+            <span class="field-label" id="guestsLabel">Số người tham dự</span>
+            <select name="guests" id="guestsSelect" aria-labelledby="guestsLabel">
+              <option value="1 người">1 người</option>
+              <option value="2 người">2 người</option>
+              <option value="3 người">3 người</option>
+              <option value="4 người">4 người</option>
+            </select>
+          </div>
+          <button class="rsvp-btn" type="submit">Gửi xác nhận</button>
+          <p class="form-msg" id="rsvpMsg"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- LỜI CHÚC -->
+    <section class="rsvp wish" id="wishSec">
+      <h2 class="rsvp-title">Sổ lưu bút</h2>
+      <p class="rsvp-text">Gửi vài lời thương tới cô dâu chú rể nhé!</p>
+      <div class="form-card">
+        <form class="form" id="wishForm">
+          <label>Họ và tên<input name="name" required maxlength="100" autocomplete="name" placeholder="Nhập tên của bạn" /></label>
+          <label>Lời chúc<textarea name="message" required maxlength="1000" rows="5" placeholder="Viết lời chúc gửi cô dâu chú rể..."></textarea></label>
+          <button class="rsvp-btn" type="submit">Gửi lời chúc</button>
+          <p class="form-msg" id="wishMsg"></p>
+        </form>
+      </div>
+      <ul class="wish-list" id="wishList" hidden></ul>
+    </section>
+
+    <!-- ĐẾM NGƯỢC -->
+    <section class="countdown-sec">
+      <h2 class="countdown-title">Ngày Về Chung Nhà</h2>
+      <div class="countdown">
+        <div><span id="cdD">0</span><small>ngày</small></div>
+        <div><span id="cdH">0</span><small>giờ</small></div>
+        <div><span id="cdM">0</span><small>phút</small></div>
+        <div><span id="cdS">0</span><small>giây</small></div>
+      </div>
+    </section>
+
+    <!-- CẢM ƠN -->
+    <footer class="thanks">
+      <img id="thanksImg" alt="" loading="lazy" />
+      <div class="thanks-text">
+        <h2>Thank you</h2>
+        <p>Sự hiện diện của Quý Khách là món quà ý nghĩa nhất đối với gia đình chúng tôi. Xin chân thành cảm ơn!</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Nhạc -->
+  <audio id="bgm" loop preload="metadata"></audio>
+  <button class="music-btn" id="musicBtn" aria-label="Bật/tắt nhạc"><i></i><i></i><i></i><i></i></button>
+
+  <script src="config.js?v=22"></script>
+  <script src="script.js?v=22"></script>
+</body>
+</html>

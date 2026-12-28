@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=14" />
+  <link rel="stylesheet" href="style.css?v=22" />
 </head>
 <body class="locked">
   <!-- MÀN MỞ ĐẦU: chạm phong bì để mở thiệp -->
@@ -74,8 +74,10 @@
       <div class="families" id="families"></div>
       <p class="caps announce">TRÂN TRỌNG BÁO TIN LỄ THÀNH HÔN<br />CỦA CON CHÚNG TÔI</p>
       <div class="names light">
+        <span class="role" id="pRole1"></span>
         <span class="n1" id="pGroom"></span>
         <span class="amp">&amp;</span>
+        <span class="role" id="pRole2"></span>
         <span class="n2" id="pBride"></span>
       </div>
       <p class="caps" id="ceremonyLead"></p>
@@ -118,10 +120,44 @@
     <section class="rsvp">
       <h2 class="rsvp-title">Xác nhận tham dự</h2>
       <p class="rsvp-text">Hãy xác nhận sự có mặt của Quý Khách để gia đình chúng tôi chuẩn bị đón tiếp một cách chu đáo nhất. Trân trọng!</p>
-      <button class="rsvp-btn" type="button" data-open="rsvpModal">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v10H7zM5 13h14M7 13v8M17 13v8" /></svg>
-        Gửi xác nhận
-      </button>
+      <div class="form-card">
+        <form class="form" id="rsvpForm">
+          <label>Họ và tên<input name="name" required maxlength="100" autocomplete="name" placeholder="Nhập tên của bạn" /></label>
+          <div class="field">
+            <span class="field-label" id="attendLabel">Bạn sẽ tham dự chứ?</span>
+            <select name="attend" id="attendSelect" aria-labelledby="attendLabel">
+              <option value="Tôi sẽ tham dự">Tôi sẽ tham dự</option>
+              <option value="Rất tiếc, tôi không thể đến">Rất tiếc, tôi không thể đến</option>
+            </select>
+          </div>
+          <div class="field" id="guestsField">
+            <span class="field-label" id="guestsLabel">Số người tham dự</span>
+            <select name="guests" id="guestsSelect" aria-labelledby="guestsLabel">
+              <option value="1 người">1 người</option>
+              <option value="2 người">2 người</option>
+              <option value="3 người">3 người</option>
+              <option value="4 người">4 người</option>
+            </select>
+          </div>
+          <button class="rsvp-btn" type="submit">Gửi xác nhận</button>
+          <p class="form-msg" id="rsvpMsg"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- LỜI CHÚC -->
+    <section class="rsvp wish" id="wishSec">
+      <h2 class="rsvp-title">Sổ lưu bút</h2>
+      <p class="rsvp-text">Gửi vài lời thương tới cô dâu chú rể nhé!</p>
+      <div class="form-card">
+        <form class="form" id="wishForm">
+          <label>Họ và tên<input name="name" required maxlength="100" autocomplete="name" placeholder="Nhập tên của bạn" /></label>
+          <label>Lời chúc<textarea name="message" required maxlength="1000" rows="5" placeholder="Viết lời chúc gửi cô dâu chú rể..."></textarea></label>
+          <button class="rsvp-btn" type="submit">Gửi lời chúc</button>
+          <p class="form-msg" id="wishMsg"></p>
+        </form>
+      </div>
+      <ul class="wish-list" id="wishList" hidden></ul>
     </section>
 
     <!-- ĐẾM NGƯỢC -->
@@ -145,36 +181,11 @@
     </footer>
   </main>
 
-  <!-- Hộp thoại xác nhận tham dự -->
-  <div class="modal" id="rsvpModal" aria-hidden="true">
-    <div class="modal-box" role="dialog" aria-modal="true" aria-label="Xác nhận tham dự">
-      <button class="modal-x" type="button" data-close aria-label="Đóng">×</button>
-      <h3>Xác nhận tham dự</h3>
-      <form class="form" id="rsvpForm">
-        <label>Họ và tên<input name="name" required maxlength="100" autocomplete="name" placeholder="Nhập tên của bạn" /></label>
-        <fieldset class="choice">
-          <legend>Bạn sẽ tham dự chứ?</legend>
-          <label><input type="radio" name="attend" value="Tôi sẽ tham dự" checked /><span>Tôi sẽ tham dự</span></label>
-          <label><input type="radio" name="attend" value="Rất tiếc, tôi không thể đến" /><span>Rất tiếc, tôi không thể đến</span></label>
-        </fieldset>
-        <fieldset class="choice row" id="guestsField">
-          <legend>Số người tham dự</legend>
-          <label><input type="radio" name="guests" value="1 người" checked /><span>1</span></label>
-          <label><input type="radio" name="guests" value="2 người" /><span>2</span></label>
-          <label><input type="radio" name="guests" value="3 người" /><span>3</span></label>
-          <label><input type="radio" name="guests" value="4 người" /><span>4</span></label>
-        </fieldset>
-        <button class="rsvp-btn" type="submit">Gửi xác nhận</button>
-        <p class="form-msg" id="rsvpMsg"></p>
-      </form>
-    </div>
-  </div>
-
   <!-- Nhạc -->
   <audio id="bgm" loop preload="metadata"></audio>
   <button class="music-btn" id="musicBtn" aria-label="Bật/tắt nhạc"><i></i><i></i><i></i><i></i></button>
 
-  <script src="config.js"></script>
-  <script src="script.js"></script>
+  <script src="config.js?v=22"></script>
+  <script src="script.js?v=22"></script>
 </body>
 </html>

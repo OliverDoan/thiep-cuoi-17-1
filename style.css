@@ -79,11 +79,10 @@ button { font: inherit; }
 .families small, .families .addr { font-size: 1.4rem; color: rgba(236, 228, 216, .7); }
 .families .addr { display: block; margin-top: .5rem; padding: 0 1rem; line-height: 1.9rem; }
 .announce { margin-top: 2.7rem; }
-.names.light { position: relative; height: 20.6rem; margin-top: 2.3rem; color: var(--cream); }
-.names.light span { position: absolute; left: 0; width: 100%; }
-.names.light .n1 { top: 0; }
-.names.light .amp { top: 5.8rem; font-size: 4.53rem; line-height: 7.3rem; }
-.names.light .n2 { top: 13.6rem; }
+.names.light { margin-top: 2.3rem; color: var(--cream); }
+.names.light .amp { font-size: 4.53rem; line-height: 5.6rem; }
+.names.light .role { font-family: var(--caps, inherit); font-size: 1.48rem; line-height: 2.2rem; letter-spacing: .08em; text-transform: uppercase; color: rgba(236, 228, 216, .75); }
+.names.light .role:empty { display: none; }
 #ceremonyLead { margin-top: 2rem; }
 .p1 .when { margin-top: 1.95rem; }
 .p2 .when { margin-top: 1.9rem; }
@@ -121,6 +120,7 @@ button { font: inherit; }
 .rsvp-text { position: relative; margin-top: 1.2rem; font-size: 1.36rem; line-height: 2.05rem; color: #666; }
 .rsvp-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .8rem; height: 3.6rem; padding: 0 1.5rem; margin-top: 1.1rem; border: 0; border-radius: .8rem; background: rgb(112, 15, 45); color: #fff; font-family: var(--sans); font-size: 1.3rem; font-weight: 500; cursor: pointer; }
 .rsvp-btn svg { width: 1.6rem; height: 1.6rem; }
+.rsvp.wish { padding-top: 5rem; }
 
 /* ---------- Album ảnh ---------- */
 /* Album ảnh: dải nền đỏ rượu tràn hết bề ngang thiệp, chữ màu kem */
@@ -150,27 +150,30 @@ button { font: inherit; }
 .thanks p { position: absolute; left: 1.7rem; right: 1.2rem; top: 19.8rem; font-family: var(--thanks); font-size: 1.32rem; line-height: 1.98rem; }
 
 /* ---------- Hộp thoại ---------- */
-.modal { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(30, 8, 10, .55); opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
-.modal.open { opacity: 1; visibility: visible; transition: opacity .3s; }
-.modal-box { position: relative; width: 100%; max-width: 380px; max-height: 90vh; overflow-y: auto; padding: 24px 20px; border-radius: 20px; background: var(--paper); font-size: 16px; scale: .94; transition: scale .3s; }
-.modal.open .modal-box { scale: 1; }
-.modal-box h3 { font-family: var(--title); font-size: 20px; letter-spacing: 1.3px; text-transform: uppercase; text-align: center; color: var(--wine); margin-bottom: 14px; }
-.modal-x { position: absolute; right: 10px; top: 8px; width: 34px; height: 34px; border: 0; background: none; font-size: 24px; color: var(--wine-2); cursor: pointer; }
+/* Biểu mẫu nằm thẳng trên trang: thẻ nền giấy, chữ căn trái */
+.form-card { margin-top: 2.2rem; padding: 2.2rem 1.8rem; border: 1px solid rgba(81, 20, 25, .14); border-radius: 1.6rem; background: var(--paper); box-shadow: 0 .8rem 2rem rgba(60, 20, 20, .08); text-align: left; font-size: 16px; }
+/* Sổ lưu bút: hiện 5 lời chúc, nhiều hơn thì cuộn trong khung (chiều cao do script.js đặt) */
+.wish-list { display: grid; gap: 1.2rem; margin-top: 2.4rem; padding: 0 .4rem 0 0; list-style: none; overflow-y: auto; text-align: left; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(81, 20, 25, .35) transparent; }
+.wish-list li { padding: 1.6rem 1.8rem; border: 1px solid rgba(81, 20, 25, .14); border-radius: 1.2rem; background: var(--paper); }
+.wish-text { font-family: var(--body); font-size: 1.5rem; line-height: 2.2rem; color: var(--wine-2); overflow-wrap: anywhere; white-space: pre-line; }
+.wish-name { margin-top: .8rem; font-family: var(--title); font-size: 1.4rem; font-weight: 700; color: var(--wine); }
 .form { display: grid; gap: 14px; }
-.form > label, .form legend { font-family: var(--sans); font-size: 13px; font-weight: 500; color: #18181b; }
-.form > label { display: grid; gap: 6px; font-family: var(--sans); font-size: 13px; font-weight: 500; color: #18181b; }
-.form > label input { font-family: var(--sans); font-size: 16px; padding: 10px 12px; border: 1px solid rgba(81, 20, 25, .25); border-radius: 8px; background: #fff; color: #18181b; outline: none; width: 100%; }
-.form > label input:focus { border-color: var(--wine); }
-/* Lựa chọn dạng nút bấm (thay cho ô chọn xổ xuống của trình duyệt) */
-.choice { display: grid; gap: 8px; min-width: 0; border: 0; }
-.choice.row { grid-template-columns: repeat(4, 1fr); }
-.choice legend { margin-bottom: 6px; padding: 0; }
-.choice[disabled] { display: none; }
-.choice label { position: relative; display: block; cursor: pointer; }
-.choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.choice span { display: block; padding: 10px 12px; border: 1px solid rgba(81, 20, 25, .25); border-radius: 8px; background: #fff; font-family: var(--sans); font-size: 15px; color: #18181b; text-align: center; transition: background .2s, color .2s, border-color .2s; }
-.choice input:checked + span { border-color: var(--wine); background: var(--wine); color: #fff; }
-.choice input:focus-visible + span { outline: 2px solid var(--wine); outline-offset: 2px; }
+/* Nhãn ô chọn là thẻ span, không phải label: bấm trong danh sách tự dựng sẽ không mở ô chọn gốc của hệ điều hành */
+.form > label, .form .field { display: grid; gap: 6px; font-family: var(--sans); font-size: 13px; font-weight: 500; color: #18181b; }
+.form > label input, .form textarea { font-family: var(--sans); font-size: 16px; padding: 10px 12px; border: 1px solid rgba(81, 20, 25, .25); border-radius: 8px; background: #fff; color: #18181b; outline: none; width: 100%; }
+.form > label input:focus, .form textarea:focus { border-color: var(--wine); }
+.form textarea { resize: vertical; min-height: 110px; line-height: 1.5; }
+/* Ô chọn tự dựng: nút giống ô nhập, danh sách mở ngay bên dưới và đẩy nội dung xuống, không che ô nào */
+.dd-native { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.dd { position: relative; }
+.dd-btn { display: block; width: 100%; padding: 10px 40px 10px 12px; border: 1px solid rgba(81, 20, 25, .25); border-radius: 8px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23590310' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center; font-family: var(--sans); font-size: 16px; line-height: 1.5; color: #18181b; text-align: left; cursor: pointer; outline: none; }
+.dd-btn:focus-visible, .dd.open .dd-btn { border-color: var(--wine); }
+.dd.open .dd-btn { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 6.5l5-5 5 5' fill='none' stroke='%23590310' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.dd-list { margin: 6px 0 0; padding: 6px; list-style: none; border: 1px solid rgba(81, 20, 25, .18); border-radius: 10px; background: #fff; box-shadow: 0 10px 24px rgba(60, 20, 20, .18); }
+.dd-list li { padding: 10px 12px; border-radius: 6px; font-family: var(--sans); font-size: 15px; font-weight: 400; color: #18181b; cursor: pointer; outline: none; }
+.dd-list li:hover, .dd-list li:focus { background: #f3ebe4; }
+.dd-list li[aria-selected="true"] { background: var(--wine); color: #fff; }
+.form [hidden] { display: none; }
 .form .rsvp-btn { justify-self: center; height: 38px; padding: 0 18px; font-size: 14px; border-radius: 8px; margin-top: 2px; }
 .form-msg { text-align: center; font-style: italic; color: var(--wine); min-height: 1em; }
 

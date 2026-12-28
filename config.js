@@ -5,6 +5,9 @@ window.WEDDING = {
   // Tên ngắn hiển thị ở ảnh bìa & footer
   groom: "Viết Thuận",
   bride: "Thị Phượng",
+  // Danh xưng hiện phía trên tên ở phần "Trân trọng báo tin lễ thành hôn"
+  groomRole: "Trưởng nam",
+  brideRole: "Trưởng nữ",
   // Tên đầy đủ
   groomFull: "Đoàn Viết Thuận",
   brideFull: "Lê Thị Phượng",
@@ -50,6 +53,16 @@ window.WEDDING = {
       map: "https://maps.google.com/?q=Nh%C3%A0+H%C3%A0ng+Minh+Ph%C3%BA+146+L%C3%AA+V%C4%83n+Vi%E1%BB%87t+T%C4%83ng+Nh%C6%A1n+Ph%C3%BA" },
   ],
 
+  // Trang riêng cho từng bên: thuan-phuong.id.vn/nha-trai và /nha-gai (trang gốc "/" giống nhà trai).
+  // Chỉ ghi phần KHÁC so với nội dung chung ở trên. Sửa xong chạy: node scripts/build-pages.mjs
+  sides: {
+    "nha-trai": {},
+    "nha-gai": {
+      brideFirst: true, // tên cô dâu đứng trước, nhà gái bên trái
+      ceremony: { time: "07:00", venue: "TƯ GIA NHÀ GÁI", address: "243/5 Đường Nguyễn Văn Tăng, Phường Long Bình, TP. Hồ Chí Minh" },
+    },
+  },
+
   // Ảnh: bỏ ảnh của bạn vào assets/images rồi sửa đường dẫn ở đây
   heroImage: "assets/images/photos/ABC05471.jpg",   // ảnh trong phong bì ở đầu thiệp
   heroZoom: 1,                                       // phóng ảnh trong phong bì (1 = vừa khung) để mặt nằm cao hơn nắp phong bì
@@ -87,4 +100,14 @@ window.WEDDING = {
     attend: "entry.1957338284", // Tham dự
     guests: "entry.753627838",  // Số người
   },
+
+  // Google Form nhận lời chúc của khách (Form riêng, 2 câu: Họ và tên, Lời chúc). Bỏ trống action thì ẩn mục "Gửi lời chúc".
+  wishForm: {
+    action: "https://docs.google.com/forms/d/e/1FAIpQLScZXHh94sn-P4RToD8PnoBYltEnW1jWBWEZNY9y87J1QuT5mw/formResponse",
+    name: "entry.1725604878",   // Họ và tên
+    message: "entry.434512555", // Lời chúc
+  },
+  // Link CSV của Sheet câu trả lời Form lời chúc (Tệp > Chia sẻ > Xuất bản lên web > CSV) để hiện sổ lưu bút.
+  // Bỏ trống thì thiệp chỉ có ô gửi lời chúc, không hiện danh sách.
+  wishSheetCsv: "",
 };
