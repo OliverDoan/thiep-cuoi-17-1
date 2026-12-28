@@ -22,9 +22,12 @@
   if (W.heroPosition) $("heroImg").style.setProperty("--hero-pos", W.heroPosition);
   // Ảnh lớn: xếp chồng các ảnh, đổi lớp "on" theo chu kỳ để ảnh mờ dần sang nhau
   const featureSrcs = (Array.isArray(W.featureImages) ? W.featureImages : [W.featureImage]).filter(Boolean);
-  const featureImgs = (featureSrcs.length ? featureSrcs : [W.heroImage]).map((src, i) => {
+  // Mỗi ảnh là đường dẫn, hoặc { src, position } khi ảnh ngang cần chọn phần được giữ lại trong khung dọc
+  const featureImgs = (featureSrcs.length ? featureSrcs : [W.heroImage]).map((item, i) => {
+    const { src, position } = typeof item === "string" ? { src: item } : item;
     const img = new Image();
     img.alt = "Ảnh cưới"; img.loading = "lazy"; img.src = src;
+    if (position) img.style.objectPosition = position;
     if (i === 0) img.className = "on";
     return img;
   });

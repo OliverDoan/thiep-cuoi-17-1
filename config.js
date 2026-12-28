@@ -69,7 +69,7 @@ window.WEDDING = {
   heroPosition: "33% 50%",                           // phần ảnh được giữ lại khi cắt vừa khung dọc (ngang dọc; 50% 50% = chính giữa)
   // Ảnh lớn giữa 2 khung thông tin: các ảnh hiện thay phiên nhau (để 1 ảnh nếu muốn đứng yên)
   featureImages: [
-    "assets/images/photos/ABC05482.jpg",
+    { src: "assets/images/photos/ABC05471.jpg", position: "36% 50%" },
     "assets/images/photos/ABC05063.jpg",
   ],
   featureSeconds: 4,                                 // mỗi ảnh hiện bao nhiêu giây trước khi đổi
@@ -109,5 +109,5 @@ window.WEDDING = {
   },
   // Link CSV của Sheet câu trả lời Form lời chúc (Tệp > Chia sẻ > Xuất bản lên web > CSV) để hiện sổ lưu bút.
   // Bỏ trống thì thiệp chỉ có ô gửi lời chúc, không hiện danh sách.
-  wishSheetCsv: "",
+  wishSheetCsv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSovRuymDsaen5nCuUSTQBJOeCvHNXAiLgaFSP3CW-0AN0wZ-DXf7ucdEtjQQRT6WvEciMd3U_9w-4g/pub?gid=1345130381&single=true&output=csv",
 };
