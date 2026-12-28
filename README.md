@@ -11,7 +11,6 @@ thiep-cuoi/
 ├── config.js               # ⭐ TOÀN BỘ NỘI DUNG – chỉ cần sửa file này
 ├── assets/images/          # Thay ảnh của bạn (jpg/webp) rồi sửa đường dẫn trong config.js
 ├── assets/music/song.mp3   # Nhạc nền (tự thêm)
-├── google-apps-script.js   # (tuỳ chọn) lưu xác nhận tham dự vào Google Sheets
 └── vercel.json
 ```
 
@@ -44,12 +43,17 @@ Rồi vào vercel.com → Add New Project → Import repo → Deploy. Mỗi lầ
 ## Mời đích danh từng khách
 Thêm `?to=` vào link: `https://ten-thiep.vercel.app/?to=Anh%20Tuấn%20và%20Gia%20đình`
 
-## Lưu xác nhận tham dự vào Google Sheets (tuỳ chọn)
-1. Tạo Google Sheet → Tiện ích mở rộng → Apps Script → dán `google-apps-script.js`
-2. Triển khai → Tùy chọn triển khai mới → Ứng dụng web → Ai có quyền truy cập: **Bất kỳ ai**
-3. Copy URL vào `formEndpoint` trong `config.js`
+## Nhận xác nhận tham dự qua Google Form (kèm email báo)
+1. Vào https://forms.google.com tạo Form mới, thêm **3 câu hỏi kiểu "Trả lời ngắn"** theo đúng thứ tự: `Họ và tên`, `Tham dự`, `Số người`
+2. Bấm ⋮ → **Lấy đường liên kết điền sẵn**, gõ thử `TEN`, `THAMDU`, `SONGUOI` vào 3 ô → **Lấy đường liên kết** → Sao chép.
+   Link có dạng `https://docs.google.com/forms/d/e/<MÃ>/viewform?usp=pp_url&entry.111=TEN&entry.222=THAMDU&entry.333=SONGUOI`
+3. Điền vào `rsvpForm` trong `config.js`:
+   - `action`: `https://docs.google.com/forms/d/e/<MÃ>/formResponse`
+   - `name`: `entry.111`, `attend`: `entry.222`, `guests`: `entry.333`
+4. Nhận email: tab **Câu trả lời** → ⋮ → **Nhận thông báo qua email về câu trả lời mới**. Muốn xem dạng bảng thì bấm **Liên kết với Trang tính**.
 
-Nếu bỏ trống, xác nhận tham dự của khách sẽ không được lưu ở đâu cả.
+Dùng "Trả lời ngắn" thay vì trắc nghiệm để Form nhận đúng mọi giá trị thiệp gửi lên.
+Nếu `rsvpForm.action` bỏ trống, xác nhận tham dự của khách sẽ không được lưu ở đâu cả.
 
 ## Mẹo ảnh
 Nén ảnh xuống ~200–400KB (squoosh.app, định dạng webp), ảnh bìa dọc 9:16.

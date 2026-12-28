@@ -112,19 +112,37 @@
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModals(); });
 
-  // Gửi xác nhận tham dự (lưu Google Sheets nếu có formEndpoint)
+  // Gửi xác nhận tham dự vào Google Form (cấu hình rsvpForm trong config.js)
   // Không tham dự thì ẩn phần chọn số người (nhóm bị tắt cũng không gửi kèm biểu mẫu)
   const syncGuests = () => { $("guestsField").disabled = !$("rsvpForm").elements.attend[0].checked; };
   $("rsvpForm").addEventListener("change", syncGuests);
+  // Google Form không cho đọc phản hồi từ trang khác (no-cors), nên chỉ bắt được lỗi mạng, không bắt được lỗi phía Form
+  const sendToGoogleForm = (data) => {
+    const cfg = W.rsvpForm || {};
+    if (!/^https:\/\/docs\.google\.com\/forms\/.+\/formResponse$/.test(cfg.action || "")) return Promise.resolve(false);
+    const body = new URLSearchParams();
+    ["name", "attend", "guests"].forEach((k) => { if (cfg[k]) body.append(cfg[k], data[k]); });
+    return fetch(cfg.action, { method: "POST", mode: "no-cors", body }).then(() => true);
+  };
   $("rsvpForm").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const data = { guests: "0 người", ...Object.fromEntries(new FormData(e.target)) };
-    if (W.formEndpoint) {
-      try { await fetch(W.formEndpoint, { method: "POST", mode: "no-cors", body: JSON.stringify({ type: "rsvp", ...data, at: new Date().toISOString() }) }); } catch (_) {}
+    const form = e.target, submit = form.querySelector("[type=submit]");
+    const raw = { guests: "0 người", ...Object.fromEntries(new FormData(form)) };
+    const data = { ...raw, name: String(raw.name || "").trim().slice(0, 100) };
+    if (!data.name) { $("rsvpMsg").textContent = "Bạn nhập giúp tụi mình họ tên nhé."; return; }
+    submit.disabled = true;
+    $("rsvpMsg").textContent = "Đang gửi...";
+    try {
+      await sendToGoogleForm(data);
+      $("rsvpMsg").textContent = `Cảm ơn ${data.name}! Tụi mình đã nhận được xác nhận của bạn.`;
+      form.reset();
+      syncGuests();
+    } catch (err) {
+      console.error("Gửi xác nhận tham dự thất bại", err);
+      $("rsvpMsg").textContent = "Chưa gửi được, bạn kiểm tra mạng rồi bấm gửi lại giúp tụi mình nhé.";
+    } finally {
+      submit.disabled = false;
     }
-    $("rsvpMsg").textContent = `Cảm ơn ${data.name}! Tụi mình đã nhận được xác nhận của bạn.`;
-    e.target.reset();
-    syncGuests();
   });
 
   // Nhạc nền: bật khi khách chạm mở thiệp

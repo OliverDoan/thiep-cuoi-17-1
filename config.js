@@ -79,6 +79,12 @@ window.WEDDING = {
   // Nhạc nền: bỏ file mp3 vào assets/music/ (để trống "" nếu không dùng)
   music: "assets/music/song.mp3",
 
-  // (Tuỳ chọn) URL Google Apps Script để lưu xác nhận tham dự vào Google Sheets. Xem README.md.
-  formEndpoint: "",
+  // Google Form nhận xác nhận tham dự (cách lấy các giá trị này: xem README.md).
+  // action: link Form đổi đuôi "viewform" thành "formResponse"; name/attend/guests: mã "entry.xxx" của từng câu hỏi
+  rsvpForm: {
+    action: "https://docs.google.com/forms/d/e/1FAIpQLScJykJbuTGwTfcIj-XxeuCyK1EXi3nQ8MrvqAEHPCRnUhlUhA/formResponse",
+    name: "entry.2048417186",   // Họ và tên
+    attend: "entry.1957338284", // Tham dự
+    guests: "entry.753627838",  // Số người
+  },
 };
